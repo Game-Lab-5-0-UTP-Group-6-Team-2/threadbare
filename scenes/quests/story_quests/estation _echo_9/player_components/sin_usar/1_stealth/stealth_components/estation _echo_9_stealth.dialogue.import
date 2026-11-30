@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://c500ngrme5m14"
+path="res://.godot/imported/estation _echo_9_stealth.dialogue-f5bd267d3ca6b3b18ff7fd88b3529220.tres"
+
+[deps]
+
+source_file="res://scenes/quests/story_quests/estation _echo_9/player_components/sin_usar/1_stealth/stealth_components/estation _echo_9_stealth.dialogue"
+dest_files=["res://.godot/imported/estation _echo_9_stealth.dialogue-f5bd267d3ca6b3b18ff7fd88b3529220.tres"]
+
+[params]
+
+defaults=true

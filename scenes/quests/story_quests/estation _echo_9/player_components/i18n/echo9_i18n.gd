@@ -1,0 +1,109 @@
+# Textos en español e inglés de Estación Echo 9.
+#
+# Cómo funciona: el juego busca cada línea de diálogo tal cual está escrita en los archivos .dialogue.
+# - ES_TO_EN: líneas escritas en español -> su versión en inglés (se usa si el jugador elige English).
+# - EN_TO_ES: líneas que siguen en inglés -> su versión en español (se usa si elige Español).
+# Para agregar una línea nueva, copia el texto EXACTO del .dialogue y agrega su traducción aquí.
+# Estas traducciones solo existen mientras se juega Estación Echo 9; no afectan a los demás juegos.
+extends RefCounted
+
+## Español -> inglés.
+const ES_TO_EN: Dictionary = {
+	"...Doctora Voss, la estación perdió contacto hace setenta y dos horas... No hay señales vitales.": "...Doctor Voss, the station lost contact seventy-two hours ago... There are no vital signs.",
+	"Su tarea es restablecer los tres núcleos de energía biológica y reactivar la IA central.": "Your task is to restore the three bio-energy cores and reactivate the central AI.",
+	"evite el contacto con los restos del personal.": "avoid contact with the remains of the staff.",
+	"No están... estables.": "They are not... stable.",
+	"...Siempre es peor cuando el silencio suena tan fuerte.": "...It's always worse when the silence sounds this loud.",
+	"Punto de control alcanzado. Registrando datos biológicos de Elara.": "Checkpoint reached. Recording Elara's biological data.",
+	"Bien. No pienso repetir ese último pasillo.": "Good. I'm not planning to repeat that last corridor.",
+	"¡Lo tengo! El segundo núcleo está asegurado.": "Got it! The second core is secured.",
+	"Señal del segundo núcleo confirmada. Restaurando energía a este sector.": "Second core signal confirmed. Restoring power to this sector.",
+	"El camino hacia el segundo núcleo está plagado de movimiento. Pero nada aquí debería moverse.": "The path to the second core is teeming with movement. But nothing here should be moving.",
+	"Advertencia: señales de calor corporal… múltiples.": "Warning: body heat signatures… multiple.",
+	"Calor corporal… ¿en cadáveres?": "Body heat… in corpses?",
+	"Ha llegado a la Cámara de Resonancia.": "You have reached the Resonance Chamber.",
+	"Esta sala sincroniza las frecuencias sonoras que mantienen mi estado estable.": "This room synchronizes the sound frequencies that keep my state stable.",
+	"La matriz de sonido ha colapsado. Las secuencias están completamente desfasadas.": "The sound matrix has collapsed. The sequences are completely out of phase.",
+	"Frente a usted tiene seis paneles, cada uno asignado a una nota musical.": "In front of you are six panels, each assigned to a musical note.",
+	"El núcleo de control le mostrará un patrón sonoro.": "The control core will show you a sound pattern.",
+	"Complete todas las secuencias para restablecer mi equilibrio.": "Complete all the sequences to restore my balance.",
+	"Matriz de resonancia estable.": "Resonance matrix stable.",
+	"Núcleo de Energía Biológica... obtenido.": "Bio-Energy Core... obtained.",
+	"El equilibrio se restablece.": "Balance is restored.",
+	"Proceda al panel central, Doctora Voss, para el Reinicio del Núcleo.": "Proceed to the central panel, Doctor Voss, for the Core Reboot.",
+	"Protocolo de preservación biológica... exitoso.": "Biological preservation protocol... successful.",
+	"Cuerpo anfitrión activo.": "Host body active.",
+	"La misión ha terminado... pero el proceso apenas comienza.": "The mission is over... but the process has only just begun.",
+	"Entidad detectada. Origen: desconocido. Producción de biomasa activa.": "Entity detected. Origin: unknown. Biomass production active.",
+	"Perfecto... alguien está cocinando dentro del sistema.": "Perfect... someone is cooking inside the system.",
+	"¡Lo tengo! El primer núcleo está asegurado.": "Got it! The first core is secured.",
+	"Núcleo estabilizado. Restaurando energía a este sector.": "Core stabilized. Restoring power to this sector.",
+}
+
+## Inglés -> español (incluye textos de la interfaz que se ven dentro de tu juego).
+const EN_TO_ES: Dictionary = {
+	"This is a checkpoint that can be used to save player progress.": "Este es un punto de control que sirve para guardar el progreso del jugador.",
+	"Thanks!": "¡Gracias!",
+	"Select the CollectibleItem node and set \"Next Scene\" and \"Item > Type\" in the Inspector.": "Selecciona el nodo CollectibleItem y configura \"Next Scene\" e \"Item > Type\" en el Inspector.",
+	"You're doin' great!": "¡Lo estás haciendo genial!",
+	"This simple stealth scene includes guards and a collectible. Use the nodes in the Scene Tree to build a level.": "Esta escena de sigilo incluye guardias y un coleccionable. Usa los nodos del árbol de escena para construir un nivel.",
+	"Notice the tile map is built with multiple layers. This makes it easier to make changes to the environment.": "Fíjate en que el mapa de tiles está hecho con varias capas. Así es más fácil modificar el entorno.",
+	"Click a node, like \"Player\" or \"Guard1\" and modify their properties in the Inspector, or add new elements.": "Haz clic en un nodo, como \"Player\" o \"Guard1\", y modifica sus propiedades en el Inspector, o agrega elementos nuevos.",
+	"Don't be afraid to think outside the box. (Oh, and remove or replace this text!)": "No tengas miedo de pensar fuera de lo común. (Ah, y elimina o reemplaza este texto).",
+	"next >": "siguiente >",
+	"First melody: yellow, green, blue.": "Primera melodía: amarillo, verde, azul.",
+}
+
+## Nombres de personajes (contexto "dialogue").
+const NAMES_ES_TO_EN: Dictionary = {
+	"IA": "AI",
+	"Narrador": "Narrator",
+}
+const NAMES_EN_TO_ES: Dictionary = {
+	"KnitWitch": "Tejedora",
+}
+
+## Pantalla de idioma y créditos. Cambia aquí los nombres del equipo.
+const MENU: Dictionary = {
+	"es": {
+		"title": "ESTACIÓN ECHO 9",
+		"choose": "Elige tu idioma",
+		"credits_title": "CRÉDITOS",
+		"continue": "Continuar",
+		"credits": ["Estación Echo 9", "Proyecto del curso Game Lab 5.0 — UTP", "Grupo 6 · Equipo 2", "", "Programación y diseño: [Bryan Jeesson Jesus Yman Gonzales , Freddy Gutierrez , Jhan Pierre Becerra , Maria de los Angeles Pasapera Hoyos , Milenka Gutarra Romani]", "Arte y personajes: [Milenka Gutarra Romani]", "Historia y diálogos: [Grupo 2  – ECHO-9]", "", "Basado en Threadbare — The Threadbare Authors (Endless Access)", "Hecho con Godot Engine"],
+	},
+	"en": {
+		"title": "ECHO 9 STATION",
+		"choose": "Choose your language",
+		"credits_title": "CREDITS",
+		"continue": "Continue",
+		"credits": ["Echo 9 Station", "Game Lab 5.0 course project — UTP", "Group 6 · Team 2", "", "Programming and design: [Bryan Jeesson Jesus Yman Gonzales , Freddy Gutierrez , Jhan Pierre Becerra , Maria de los Angeles Pasapera Hoyos , Milenka Gutarra Romani]", "Art and characters: [Milenka Gutarra Romani]", "Story and dialogue: [Team 2  – ECHO-9]", "", "Based on Threadbare — The Threadbare Authors (Endless Access)", "Made with Godot Engine"],
+	},
+}
+
+
+## Crea las traducciones que se registran mientras se juega Estación Echo 9.
+static func build_translations() -> Array[Translation]:
+	var en := Translation.new()
+	en.locale = "en"
+	for key: String in ES_TO_EN:
+		en.add_message(key, ES_TO_EN[key])
+	for key: String in NAMES_ES_TO_EN:
+		en.add_message(key, NAMES_ES_TO_EN[key], "dialogue")
+	for key: String in EN_TO_ES:
+		en.add_message(key, key)
+
+	var es := Translation.new()
+	es.locale = "es"
+	# Las líneas que ya están en español se repiten tal cual, para que no caigan al inglés.
+	for key: String in ES_TO_EN:
+		es.add_message(key, key)
+	for key: String in NAMES_ES_TO_EN:
+		es.add_message(key, key, "dialogue")
+	for key: String in EN_TO_ES:
+		es.add_message(key, EN_TO_ES[key])
+	for key: String in NAMES_EN_TO_ES:
+		es.add_message(key, NAMES_EN_TO_ES[key], "dialogue")
+
+	var result: Array[Translation] = [en, es]
+	return result

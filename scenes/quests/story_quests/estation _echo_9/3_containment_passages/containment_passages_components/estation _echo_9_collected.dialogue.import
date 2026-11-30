@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://b0w4tr5rqmsmt"
+path="res://.godot/imported/estation _echo_9_collected.dialogue-046e1877a91296aff2393bd4208bbf02.tres"
+
+[deps]
+
+source_file="res://scenes/quests/story_quests/estation _echo_9/3_containment_passages/containment_passages_components/estation _echo_9_collected.dialogue"
+dest_files=["res://.godot/imported/estation _echo_9_collected.dialogue-046e1877a91296aff2393bd4208bbf02.tres"]
+
+[params]
+
+defaults=true
