@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=4 uid="uid://dojmg678if7kt"]
+[gd_scene load_steps=28 format=4 uid="uid://dojmg678if7kt"]
 
 [ext_resource type="Texture2D" uid="uid://brhs5nem0w3fu" path="res://scenes/quests/story_quests/estation _echo_9/player_components/Tiles/warped_top_down_tech_lab_extension.png" id="1_5m40t"]
 [ext_resource type="Script" uid="uid://dnp0tjloec2d7" path="res://scenes/game_logic/stealth_game_logic.gd" id="1_y2ulw"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://x1mxt6bmei2o" path="res://scenes/ui_elements/cinematic/cinematic.gd" id="13_y7rd3"]
 [ext_resource type="Shader" uid="uid://di1yvo812ri4x" path="res://scenes/quests/story_quests/estation _echo_9/1_intro/Shader/estation _echo_9_shader.gdshader" id="14_xk8jj"]
 [ext_resource type="Resource" uid="uid://8c4fwnbsfwar" path="res://scenes/quests/story_quests/estation _echo_9/3_containment_passages/containment_passages_components/estation _echo_9_containment_passages.dialogue" id="14_y2ulw"]
+[ext_resource type="PackedScene" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5m40t"]
 texture = ExtResource("1_5m40t")
@@ -1215,5 +1216,7 @@ material = SubResource("ShaderMaterial_5m40t")
 position = Vector2(-255.99998, -129)
 scale = Vector2(1.4804688, 1.4680555)
 mesh = SubResource("QuadMesh_6dfrd")
+
+[node name="Echo9Skin" parent="." instance=ExtResource("99_echo9skin")]
 
 [connection signal="ready" from="Cinematic" to="Cinematic" method="_on_ready"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=4 uid="uid://rmfe2pculxq6"]
+[gd_scene load_steps=25 format=4 uid="uid://rmfe2pculxq6"]
 
 [ext_resource type="Script" uid="uid://x1mxt6bmei2o" path="res://scenes/ui_elements/cinematic/cinematic.gd" id="1_jf8sw"]
 [ext_resource type="Resource" uid="uid://dwwnlxem00h34" path="res://scenes/quests/story_quests/estation _echo_9/4_combat/estation _echo_9_combat_components/estation _echo_9_combat.dialogue" id="2_m7xfk"]
@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://cfcgrfvtn04yp" path="res://scenes/ui_elements/hud/hud.tscn" id="12_w0aoj"]
 [ext_resource type="Texture2D" uid="uid://brhs5nem0w3fu" path="res://scenes/quests/story_quests/estation _echo_9/player_components/Tiles/warped_top_down_tech_lab_extension.png" id="15_ha47q"]
 [ext_resource type="Shader" uid="uid://di1yvo812ri4x" path="res://scenes/quests/story_quests/estation _echo_9/1_intro/Shader/estation _echo_9_shader.gdshader" id="16_rpkn7"]
+[ext_resource type="PackedScene" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
 
 [sub_resource type="Resource" id="Resource_a51xm"]
 script = ExtResource("11_wyinu")
@@ -767,6 +768,8 @@ mesh = SubResource("QuadMesh_nelrd")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 color = Color(0.481789, 0.48179, 0.481789, 1)
+
+[node name="Echo9Skin" parent="." instance=ExtResource("99_echo9skin")]
 
 [connection signal="cinematic_finished" from="Cinematic" to="FillGameLogic" method="start"]
 [connection signal="goal_reached" from="FillGameLogic" to="OnTheGround/CollectibleItem" method="reveal"]

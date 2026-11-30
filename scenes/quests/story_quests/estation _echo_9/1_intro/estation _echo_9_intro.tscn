@@ -1,4 +1,4 @@
-[gd_scene load_steps=65 format=4 uid="uid://k8k7u7lnllbq"]
+[gd_scene load_steps=66 format=4 uid="uid://k8k7u7lnllbq"]
 
 [ext_resource type="Texture2D" uid="uid://l6kdotudyih6" path="res://scenes/quests/story_quests/estation _echo_9/1_intro/intro_components/estation _echo_9_intro_image.png" id="2_htafo"]
 [ext_resource type="TileSet" uid="uid://dh2k6ypdb1qnm" path="res://scenes/quests/story_quests/estation _echo_9/player_components/Tiles/estation _echo_9_tech_tileset.tres" id="2_u4wxx"]
@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://r7scukca5yro" path="res://assets/first_party/tiles/Void_Tiles_Empty.png" id="14_ol3l6"]
 [ext_resource type="Texture2D" uid="uid://cn2j018vohdap" path="res://assets/first_party/tiles/Void_Tiles_Stars_Level1.png" id="15_p2tbr"]
 [ext_resource type="Shader" uid="uid://di1yvo812ri4x" path="res://scenes/quests/story_quests/estation _echo_9/1_intro/Shader/estation _echo_9_shader.gdshader" id="21_b125w"]
+[ext_resource type="PackedScene" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_0wfyh"]
 tile_data = PackedInt32Array(0, 1, 0, 65536, 1, 1, 131072, 1, 2, 1, 65537, 0, 65537, 65537, 1, 131073, 65537, 2, 2, 131073, 0, 65538, 131073, 1, 131074, 131073, 2)
@@ -1681,3 +1682,5 @@ z_index = -1
 scale = Vector2(2, 2)
 tile_map_data = PackedByteArray("AAARABkAAAAAAAAAAAARABoAAAAAAAEAAAASABkAAAABAAAAAAASABoAAAABAAEAAAA=")
 tile_set = ExtResource("2_u4wxx")
+
+[node name="Echo9Skin" parent="." instance=ExtResource("99_echo9skin")]
