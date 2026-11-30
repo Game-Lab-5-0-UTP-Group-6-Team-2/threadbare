@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://bqtrcl4tq2vxb"
+path="res://.godot/imported/estation _echo_9_sequence_puzzle.dialogue-dcd785b0082ad7adb463ca09fc7d7f14.tres"
+
+[deps]
+
+source_file="res://scenes/quests/story_quests/estation _echo_9/2_sequence_puzzle/estation _echo_9_sequence_puzzle.dialogue"
+dest_files=["res://.godot/imported/estation _echo_9_sequence_puzzle.dialogue-dcd785b0082ad7adb463ca09fc7d7f14.tres"]
+
+[params]
+
+defaults=true

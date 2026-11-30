@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=15
+type="Resource"
+uid="uid://chhtahmjepmg0"
+path="res://.godot/imported/estation _echo_9_checkpoint.dialogue-5e2e5caf0de2f1beb3667d5b3233ef63.tres"
+
+[deps]
+
+source_file="res://scenes/quests/story_quests/estation _echo_9/3_containment_passages/containment_passages_components/estation _echo_9_checkpoint.dialogue"
+dest_files=["res://.godot/imported/estation _echo_9_checkpoint.dialogue-5e2e5caf0de2f1beb3667d5b3233ef63.tres"]
+
+[params]
+
+defaults=true
