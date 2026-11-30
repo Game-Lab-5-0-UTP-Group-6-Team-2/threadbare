@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=4 uid="uid://duwsec4rmvqmk"]
+[gd_scene load_steps=11 format=4 uid="uid://duwsec4rmvqmk"]
 
 [ext_resource type="PackedScene" uid="uid://cfcgrfvtn04yp" path="res://scenes/ui_elements/hud/hud.tscn" id="1_ov1t3"]
 [ext_resource type="TileSet" uid="uid://5lw06txu3syo" path="res://scenes/quests/story_quests/estation _echo_9/estation _echo_9_tileset.tres" id="2_bakoa"]
@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://cqnvm5lav0pcq" path="res://scenes/quests/story_quests/estation _echo_9/5_outro/outro_components/estation _echo_9_outro.dialogue" id="5_fa4q6"]
 [ext_resource type="Shader" uid="uid://di1yvo812ri4x" path="res://scenes/quests/story_quests/estation _echo_9/1_intro/Shader/estation _echo_9_shader.gdshader" id="6_bakoa"]
 [ext_resource type="TileSet" uid="uid://dh2k6ypdb1qnm" path="res://scenes/quests/story_quests/estation _echo_9/player_components/Tiles/estation _echo_9_tech_tileset.tres" id="99_echo9tech"]
+[ext_resource type="PackedScene" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_30twy"]
 shader = ExtResource("6_bakoa")
@@ -81,3 +82,5 @@ tile_set = ExtResource("99_echo9tech")
 z_index = -1
 scale = Vector2(2, 2)
 tile_set = ExtResource("99_echo9tech")
+
+[node name="Echo9Skin" parent="." instance=ExtResource("99_echo9skin")]
