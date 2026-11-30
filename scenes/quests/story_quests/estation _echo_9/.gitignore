@@ -1,8 +1,13 @@
-# Estación Echo 9 - archivos que NO son del juego
+# Estación Echo 9 - en Git solo va lo que es del juego.
 #
-# Copias de los sprites originales, solo para dárselos a Gemini (el juego no las usa).
-# Evita subir decenas de imágenes a Git LFS. (Sirve antes y después de ordenar las carpetas.)
-reference/originales/
+# Herramientas, plantillas y copias de referencia (son solo para trabajar en tu PC):
+player_components/tools/
+player_components/reference/
+# Escena de la plantilla que ninguna escena usa:
+player_components/sin_usar/
+# (rutas viejas, por si quedan sin ordenar)
+tools/
+reference/
 
 # Temporales y copias de seguridad
 *.tmp
@@ -10,8 +15,4 @@ reference/originales/
 *~
 
 # NO ignores estas carpetas: el juego las usa.
-#   ui/originales/   y   collectibles/   (copias que usa el cuadro de diálogo y los coleccionables)
-#
-# Opcional: si no quieres subir las herramientas ni las plantillas de referencia, quita el # de abajo.
-# tools/
-# reference/
+#   player_components/ui/originales/   player_components/collectibles/   player_components/characters/

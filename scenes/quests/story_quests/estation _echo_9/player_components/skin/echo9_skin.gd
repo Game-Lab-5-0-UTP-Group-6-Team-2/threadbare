@@ -28,6 +28,11 @@ static var _translations: Array[Translation] = []
 ## Necesita las animaciones "idle", "walk" y "alerted". Vacío = se queda el guardia original.
 @export var guard_long_frames: SpriteFrames
 
+## Cuadros de los enemigos que lanzan proyectiles (los de las mil caras en el combate).
+## Necesita las animaciones "idle", "walk", "attack", "attack anticipation" y "defeated".
+## Vacío = se queda el enemigo original.
+@export var thrower_frames: SpriteFrames
+
 ## Imagen de cada tipo de coleccionable en el mapa. Vacío = se queda la original.
 @export var collectible_memory_texture: Texture2D
 @export var collectible_imagination_texture: Texture2D
@@ -124,6 +129,11 @@ func _apply(node: Node) -> void:
 		var frames: SpriteFrames = _frames_for_guard(node)
 		if frames != null:
 			node.sprite_frames = frames
+	elif node is ThrowingEnemy and thrower_frames != null:
+		if _has_animations(thrower_frames, [&"idle", &"walk", &"attack", &"attack anticipation", &"defeated"]):
+			node.sprite_frames = thrower_frames
+		else:
+			push_warning("Echo9Skin: thrower_frames necesita idle, walk, attack, attack anticipation y defeated.")
 	elif node is CollectibleItem:
 		var texture: Texture2D = _texture_for_collectible(node)
 		var sprite: Sprite2D = node.get_node_or_null("Sprite2D")
@@ -166,3 +176,10 @@ func _texture_for_collectible(collectible: CollectibleItem) -> Texture2D:
 		if specific != null:
 			return specific
 	return collectible_texture
+
+
+func _has_animations(frames: SpriteFrames, names: Array) -> bool:
+	for animation_name in names:
+		if not frames.has_animation(animation_name):
+			return false
+	return true

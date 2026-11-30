@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://dn24k6mn2s44q"]
+[gd_scene load_steps=9 format=3 uid="uid://dn24k6mn2s44q"]
 
 [ext_resource type="Script" uid="uid://dk762upg805k3" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.gd" id="1_skin"]
 [ext_resource type="SpriteFrames" uid="uid://caieyijkbsekd" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/checkpoint/echo9_checkpoint_frames.tres" id="2_checkpoint"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://bhpke1do2uaxx" path="res://scenes/quests/story_quests/estation _echo_9/player_components/collectibles/world_imagination.png" id="9_wimg"]
 [ext_resource type="Texture2D" uid="uid://bvhy0mfv357kc" path="res://scenes/quests/story_quests/estation _echo_9/player_components/collectibles/world_memory.png" id="9_wmem"]
 [ext_resource type="Texture2D" uid="uid://cbunpotupchde" path="res://scenes/quests/story_quests/estation _echo_9/player_components/collectibles/world_spirit.png" id="9_wspi"]
+[ext_resource type="SpriteFrames" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/thrower/echo9_thrower_frames.tres" id="10_thrower"]
 
 [node name="Echo9Skin" type="Node"]
 script = ExtResource("1_skin")
@@ -16,3 +17,4 @@ guard_long_frames = ExtResource("4_long")
 collectible_memory_texture = ExtResource("9_wmem")
 collectible_imagination_texture = ExtResource("9_wimg")
 collectible_spirit_texture = ExtResource("9_wspi")
+thrower_frames = ExtResource("10_thrower")

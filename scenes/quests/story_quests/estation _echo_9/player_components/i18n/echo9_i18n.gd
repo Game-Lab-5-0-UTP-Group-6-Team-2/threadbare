@@ -37,6 +37,7 @@ const ES_TO_EN: Dictionary = {
 	"Entidad detectada. Origen: desconocido. Producción de biomasa activa.": "Entity detected. Origin: unknown. Biomass production active.",
 	"Perfecto... alguien está cocinando dentro del sistema.": "Perfect... someone is cooking inside the system.",
 	"¡Lo tengo! El primer núcleo está asegurado.": "Got it! The first core is secured.",
+	"¡Lo tengo! El Tercer núcleo está asegurado.": "Got it! The third core is secured.",
 	"Núcleo estabilizado. Restaurando energía a este sector.": "Core stabilized. Restoring power to this sector.",
 }
 
