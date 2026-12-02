@@ -22,7 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://r7scukca5yro" path="res://assets/first_party/tiles/Void_Tiles_Empty.png" id="14_ol3l6"]
 [ext_resource type="Texture2D" uid="uid://cn2j018vohdap" path="res://assets/first_party/tiles/Void_Tiles_Stars_Level1.png" id="15_p2tbr"]
 [ext_resource type="Shader" uid="uid://di1yvo812ri4x" path="res://scenes/quests/story_quests/estation _echo_9/1_intro/Shader/estation _echo_9_shader.gdshader" id="21_b125w"]
-[ext_resource type="PackedScene" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
+[ext_resource type="PackedScene" uid="uid://dn24k6mn2s44q" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_0wfyh"]
 tile_data = PackedInt32Array(0, 1, 0, 65536, 1, 1, 131072, 1, 2, 1, 65537, 0, 65537, 65537, 1, 131073, 65537, 2, 2, 131073, 0, 65538, 131073, 1, 131074, 131073, 2)
@@ -1666,6 +1666,7 @@ next_scene = "uid://dxxyxhcoy1ew3"
 metadata/_custom_type_script = "uid://x1mxt6bmei2o"
 
 [node name="Rock" parent="." instance=ExtResource("6_nbd47")]
+visible = false
 position = Vector2(125, 403)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]

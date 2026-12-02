@@ -1,6 +1,6 @@
 [gd_resource type="SpriteFrames" load_steps=3 format=3 uid="uid://br8odc8n58nxw"]
 
-[ext_resource type="Texture2D" uid="uid://cagyo41xspko" path="res://scenes/quests/story_quests/NO_EDIT/2_NO_EDIT_combat/NO_EDIT_combat_components/NO_EDIT_projectile.png" id="1_d6b4a"]
+[ext_resource type="Texture2D" uid="uid://dqd1h83oqctnl" path="res://scenes/quests/story_quests/estation _echo_9/4_combat/estation _echo_9_combat_components/estation _echo_9_combat_projectile.png" id="1_d6b4a"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_a6ony"]
 atlas = ExtResource("1_d6b4a")

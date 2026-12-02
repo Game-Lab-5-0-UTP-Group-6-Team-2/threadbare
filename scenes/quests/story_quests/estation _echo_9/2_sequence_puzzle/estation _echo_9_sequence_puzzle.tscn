@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=4 uid="uid://dxxyxhcoy1ew3"]
+[gd_scene load_steps=92 format=4 uid="uid://dxxyxhcoy1ew3"]
 
 [ext_resource type="TileSet" uid="uid://5lw06txu3syo" path="res://scenes/quests/story_quests/estation _echo_9/estation _echo_9_tileset.tres" id="1_0n5i6"]
 [ext_resource type="Texture2D" uid="uid://doc4qg7e3kgs" path="res://assets/third_party/tiny-swords/Terrain/Water/Water.png" id="2_0ugk3"]
@@ -41,9 +41,8 @@
 [ext_resource type="PackedScene" uid="uid://d37mebu7atru7" path="res://scenes/game_elements/characters/enemies/guard/guard.tscn" id="39_0vmc1"]
 [ext_resource type="Script" uid="uid://dnp0tjloec2d7" path="res://scenes/game_logic/stealth_game_logic.gd" id="40_0ntu8"]
 [ext_resource type="Texture2D" uid="uid://dgdaxtd0msmgx" path="res://scenes/quests/story_quests/estation _echo_9/2_sequence_puzzle/C1.png" id="41_138cb"]
-[ext_resource type="Script" uid="uid://c05bj177sf64q" path="res://scenes/quests/story_quests/estation _echo_9/2_sequence_puzzle/canvas_modulate.gd" id="42_0n5i6"]
 [ext_resource type="Texture2D" uid="uid://brhs5nem0w3fu" path="res://scenes/quests/story_quests/estation _echo_9/player_components/Tiles/warped_top_down_tech_lab_extension.png" id="43_qqxbw"]
-[ext_resource type="PackedScene" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
+[ext_resource type="PackedScene" uid="uid://dn24k6mn2s44q" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_0wfyh"]
 tile_data = PackedInt32Array(0, 1, 0, 65536, 1, 1, 131072, 1, 2, 1, 65537, 0, 65537, 65537, 1, 131073, 65537, 2, 2, 131073, 0, 65538, 131073, 1, 131074, 131073, 2)
@@ -1496,10 +1495,10 @@ size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4kg3n"]
-load_path = "res://.godot/imported/estation _echo_9_sign.png-19d775d1e2c0ef8625e6eae3e2563a2f.ctex"
+load_path = "res://.godot/imported/estation _echo_9_sign.png-83da15399377c1d629d84f35f00f324a.ctex"
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_0vmc1"]
-load_path = "res://.godot/imported/estation _echo_9_sign.png-19d775d1e2c0ef8625e6eae3e2563a2f.ctex"
+load_path = "res://.godot/imported/estation _echo_9_sign.png-83da15399377c1d629d84f35f00f324a.ctex"
 
 [sub_resource type="Curve2D" id="Curve2D_0vmc1"]
 _data = {
@@ -2329,8 +2328,7 @@ curve = SubResource("Curve2D_0n5i6")
 script = ExtResource("40_0ntu8")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-script = ExtResource("42_0n5i6")
-tiempo_total = 120.0
+color = Color(0.481789, 0.48179, 0.481789, 1)
 
 [node name="Ligth" type="Node2D" parent="."]
 
