@@ -16,7 +16,7 @@
 [ext_resource type="Script" uid="uid://x1mxt6bmei2o" path="res://scenes/ui_elements/cinematic/cinematic.gd" id="13_y7rd3"]
 [ext_resource type="Shader" uid="uid://di1yvo812ri4x" path="res://scenes/quests/story_quests/estation _echo_9/1_intro/Shader/estation _echo_9_shader.gdshader" id="14_xk8jj"]
 [ext_resource type="Resource" uid="uid://8c4fwnbsfwar" path="res://scenes/quests/story_quests/estation _echo_9/3_containment_passages/containment_passages_components/estation _echo_9_containment_passages.dialogue" id="14_y2ulw"]
-[ext_resource type="PackedScene" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
+[ext_resource type="PackedScene" uid="uid://dn24k6mn2s44q" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5m40t"]
 texture = ExtResource("1_5m40t")

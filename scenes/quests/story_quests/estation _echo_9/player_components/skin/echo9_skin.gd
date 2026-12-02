@@ -8,6 +8,7 @@ extends Node
 const BALLOON_SETTING := "dialogue_manager/runtime/balloon_path"
 const SKIN_GROUP := &"echo9_skin"
 const I18N := preload("res://scenes/quests/story_quests/estation _echo_9/player_components/i18n/echo9_i18n.gd")
+const FACING_SCRIPT := preload("res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_guard_facing.gd")
 
 static var _original_balloon_path: String = ""
 static var _original_saved: bool = false
@@ -32,6 +33,21 @@ static var _translations: Array[Translation] = []
 ## Necesita las animaciones "idle", "walk", "attack", "attack anticipation" y "defeated".
 ## Vacío = se queda el enemigo original.
 @export var thrower_frames: SpriteFrames
+
+## Los mismos guardias de lado y de espalda (para que volteen al caminar). Vacío = siempre de frente.
+@export var guard_circle_side_frames: SpriteFrames
+@export var guard_circle_back_frames: SpriteFrames
+@export var guard_long_side_frames: SpriteFrames
+@export var guard_long_back_frames: SpriteFrames
+
+## Ícono de cada tipo de coleccionable en el HUD de arriba. Vacío = se queda el original.
+@export var hud_memory_texture: Texture2D
+@export var hud_imagination_texture: Texture2D
+@export var hud_spirit_texture: Texture2D
+
+## Tamaño de la doctora al estar quieta o caminar (1 = sin cambio). Menos de 1 la hace un poco más chica,
+## para que no se vea más grande que cuando ataca. Súbelo o bájalo hasta que se vea parejo.
+@export var player_idle_walk_scale: float = 0.88
 
 ## Imagen de cada tipo de coleccionable en el mapa. Vacío = se queda la original.
 @export var collectible_memory_texture: Texture2D
@@ -97,6 +113,8 @@ func _enter_tree() -> void:
 
 
 func _exit_tree() -> void:
+	if GameState.item_collected.is_connected(_on_item_collected):
+		GameState.item_collected.disconnect(_on_item_collected)
 	# Si otra escena de Echo 9 ya está activa, todo se queda como está.
 	var tree := get_tree()
 	if tree != null:
@@ -112,23 +130,33 @@ func _exit_tree() -> void:
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
-	# Esperamos un frame para que el resto de la escena ya esté lista.
-	await get_tree().process_frame
 	var scene_root: Node = owner if owner != null else get_parent()
-	if scene_root != null:
-		_apply(scene_root)
+	if scene_root == null:
+		return
+	# Se aplica de inmediato (antes de que la tejedora se active) y otra vez un cuadro después,
+	# por si algo apareció tarde. Aplicar dos veces no cambia nada.
+	_apply(scene_root)
+	_apply_hud(scene_root)
+	if not GameState.item_collected.is_connected(_on_item_collected):
+		GameState.item_collected.connect(_on_item_collected)
+	await get_tree().process_frame
+	_apply(scene_root)
+	_apply_hud(scene_root)
 
 
 func _apply(node: Node) -> void:
 	if node is Checkpoint and checkpoint_frames != null:
 		if checkpoint_frames.has_animation(&"idle") and checkpoint_frames.has_animation(&"appear"):
-			node.sprite_frames = checkpoint_frames
+			_swap_checkpoint_frames(node)
 		else:
 			push_warning("Echo9Skin: checkpoint_frames necesita las animaciones 'idle' y 'appear'.")
+	elif node is Player:
+		_setup_player(node)
 	elif node is Guard:
 		var frames: SpriteFrames = _frames_for_guard(node)
 		if frames != null:
 			node.sprite_frames = frames
+			_setup_guard_facing(node, frames)
 	elif node is ThrowingEnemy and thrower_frames != null:
 		if _has_animations(thrower_frames, [&"idle", &"walk", &"attack", &"attack anticipation", &"defeated"]):
 			node.sprite_frames = thrower_frames
@@ -183,3 +211,86 @@ func _has_animations(frames: SpriteFrames, names: Array) -> bool:
 		if not frames.has_animation(animation_name):
 			return false
 	return true
+
+
+## Cambia los cuadros de la tejedora sin cortar su animación (si estaba apareciendo, sigue apareciendo).
+func _swap_checkpoint_frames(checkpoint: Checkpoint) -> void:
+	var sprite: AnimatedSprite2D = checkpoint.sprite
+	if sprite.sprite_frames == checkpoint_frames:
+		return
+	var animation_name: StringName = sprite.animation
+	var frame: int = sprite.frame
+	var was_playing: bool = sprite.is_playing()
+	checkpoint.sprite_frames = checkpoint_frames
+	if was_playing and checkpoint_frames.has_animation(animation_name):
+		sprite.play(animation_name)
+		sprite.set_frame_and_progress(frame, 0.0)
+
+
+## Pone a los guardias a voltear: de frente, de lado y de espalda.
+func _setup_guard_facing(guard: Guard, front: SpriteFrames) -> void:
+	if guard.get_node_or_null("Echo9GuardFacing") != null:
+		return
+	var is_circle: bool = front == guard_circle_frames
+	var side: SpriteFrames = guard_circle_side_frames if is_circle else guard_long_side_frames
+	var back: SpriteFrames = guard_circle_back_frames if is_circle else guard_long_back_frames
+	if side == null and back == null:
+		return
+	for extra: SpriteFrames in [side, back]:
+		if extra != null and not _has_animations(extra, [&"idle", &"walk", &"alerted"]):
+			push_warning("Echo9Skin: a los cuadros de lado o de espalda les falta idle, walk o alerted.")
+			return
+	var facing: Node = FACING_SCRIPT.new()
+	facing.name = "Echo9GuardFacing"
+	facing.call("setup", guard, front, side, back)
+	guard.add_child(facing)
+
+
+## La doctora se ve un poco más chica al estar quieta o caminar, para igualar su tamaño al atacar.
+func _setup_player(player: Player) -> void:
+	var sprite := player.get_node_or_null("PlayerSprite") as AnimatedSprite2D
+	if sprite == null or sprite.has_meta(&"echo9_scaled"):
+		return
+	sprite.set_meta(&"echo9_scaled", true)
+	var base_scale: Vector2 = sprite.scale
+	var factor: float = player_idle_walk_scale
+	var update := func() -> void:
+		if sprite.animation == &"idle" or sprite.animation == &"walk":
+			sprite.scale = base_scale * factor
+		else:
+			sprite.scale = base_scale
+	sprite.animation_changed.connect(update)
+	update.call()
+
+
+func _hud_texture_for(type: int) -> Texture2D:
+	match type:
+		InventoryItem.ItemType.MEMORY:
+			return hud_memory_texture
+		InventoryItem.ItemType.IMAGINATION:
+			return hud_imagination_texture
+		InventoryItem.ItemType.SPIRIT:
+			return hud_spirit_texture
+	return null
+
+
+## Cambia los íconos del HUD de arriba. Los espacios vacíos muestran, en orden, el ícono de cada nivel:
+## 1) módulo de sonido, 2) chip, 3) tubo de ensayo.
+func _apply_hud(scene_root: Node) -> void:
+	var slot_order: Array = [InventoryItem.ItemType.SPIRIT, InventoryItem.ItemType.MEMORY, InventoryItem.ItemType.IMAGINATION]
+	var slots: Array[Node] = scene_root.find_children("*", "ItemSlot", true, false)
+	for i in slots.size():
+		var slot: ItemSlot = slots[i]
+		var texture: Texture2D = null
+		if slot.filled_with_item != null:
+			texture = _hud_texture_for(slot.filled_with_item.type)
+		elif i < slot_order.size():
+			texture = _hud_texture_for(slot_order[i])
+		if texture != null and slot.texture != texture:
+			slot.texture = texture
+
+
+func _on_item_collected(_item: InventoryItem) -> void:
+	var scene_root: Node = owner if owner != null else get_parent()
+	if scene_root != null:
+		_apply_hud(scene_root)
