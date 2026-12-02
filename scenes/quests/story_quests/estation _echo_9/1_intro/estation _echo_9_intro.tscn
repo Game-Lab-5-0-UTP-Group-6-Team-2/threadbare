@@ -1634,9 +1634,9 @@ tile_set = ExtResource("2_u4wxx")
 position = Vector2(153, 366)
 zoom = Vector2(1.333, 1.333)
 limit_left = 0
-limit_top = 0
+limit_top = 4
 limit_right = 960
-limit_bottom = 540
+limit_bottom = 544
 position_smoothing_enabled = true
 editor_draw_limits = true
 
@@ -1673,7 +1673,8 @@ position = Vector2(125, 403)
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer"]
 material = SubResource("ShaderMaterial_j7idc")
-position = Vector2(-2, -5)
+position = Vector2(2.999998, 3.999998)
+scale = Vector2(0.9953126, 0.9861111)
 mesh = SubResource("QuadMesh_vmok1")
 
 [node name="TileNew" type="Node2D" parent="."]
