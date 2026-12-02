@@ -695,9 +695,9 @@ sprite_frames = ExtResource("4_xk8jj")
 [node name="Camera2D" type="Camera2D" parent="Player"]
 process_mode = 3
 limit_left = -3
-limit_top = 96
+limit_top = -9
 limit_right = 20000011
-limit_bottom = 20000096
+limit_bottom = 19999991
 position_smoothing_enabled = true
 editor_draw_limits = true
 
@@ -1213,8 +1213,8 @@ metadata/_custom_type_script = "uid://x1mxt6bmei2o"
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer"]
 material = SubResource("ShaderMaterial_5m40t")
-position = Vector2(-255.99998, -129)
-scale = Vector2(1.4804688, 1.4680555)
+position = Vector2(-1.9999847, -6.999999)
+scale = Vector2(0.9999999, 1.1208332)
 mesh = SubResource("QuadMesh_6dfrd")
 
 [node name="Echo9Skin" parent="." instance=ExtResource("99_echo9skin")]
