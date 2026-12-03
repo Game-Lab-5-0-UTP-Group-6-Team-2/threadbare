@@ -664,10 +664,10 @@ sprite_frames = ExtResource("7_ha47q")
 
 [node name="Camera2D" type="Camera2D" parent="OnTheGround/Player"]
 process_mode = 3
-limit_left = -755
-limit_top = -1072
-limit_right = 19999335
-limit_bottom = 19999172
+limit_left = -738
+limit_top = -1056
+limit_right = 19999352
+limit_bottom = 19999189
 position_smoothing_enabled = true
 editor_draw_limits = true
 
@@ -765,13 +765,14 @@ tile_set = SubResource("TileSet_1xf0h")
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer"]
 material = SubResource("ShaderMaterial_levul")
-position = Vector2(-15, 5)
+position = Vector2(-2, -5)
 mesh = SubResource("QuadMesh_nelrd")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
 color = Color(0.481789, 0.48179, 0.481789, 1)
 
 [node name="Echo9Skin" parent="." instance=ExtResource("99_echo9skin")]
+player_idle_walk_scale = 0.74
 
 [connection signal="cinematic_finished" from="Cinematic" to="FillGameLogic" method="start"]
 [connection signal="goal_reached" from="FillGameLogic" to="OnTheGround/CollectibleItem" method="reveal"]

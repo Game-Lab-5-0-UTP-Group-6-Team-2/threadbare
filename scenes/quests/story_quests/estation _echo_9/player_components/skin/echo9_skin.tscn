@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://dn24k6mn2s44q"]
+[gd_scene load_steps=18 format=3 uid="uid://dn24k6mn2s44q"]
 
 [ext_resource type="Script" uid="uid://dk762upg805k3" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.gd" id="1_skin"]
 [ext_resource type="SpriteFrames" uid="uid://caieyijkbsekd" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/checkpoint/echo9_checkpoint_frames.tres" id="2_checkpoint"]
@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" path="res://scenes/quests/story_quests/estation _echo_9/player_components/collectibles/memory.png" id="15_hmem"]
 [ext_resource type="Texture2D" path="res://scenes/quests/story_quests/estation _echo_9/player_components/collectibles/imagination.png" id="16_himg"]
 [ext_resource type="Texture2D" path="res://scenes/quests/story_quests/estation _echo_9/player_components/collectibles/spirit.png" id="17_hspi"]
+[ext_resource type="Texture2D" path="res://scenes/quests/story_quests/estation _echo_9/player_components/ui/echo9_sign_terminal.png" id="18_sign"]
+[ext_resource type="Texture2D" path="res://scenes/quests/story_quests/estation _echo_9/player_components/ui/echo9_hud_frame.png" id="19_frame"]
 
 [node name="Echo9Skin" type="Node"]
 script = ExtResource("1_skin")
@@ -32,3 +34,5 @@ guard_long_back_frames = ExtResource("14_lback")
 hud_memory_texture = ExtResource("15_hmem")
 hud_imagination_texture = ExtResource("16_himg")
 hud_spirit_texture = ExtResource("17_hspi")
+sign_texture = ExtResource("18_sign")
+hud_frame_texture = ExtResource("19_frame")

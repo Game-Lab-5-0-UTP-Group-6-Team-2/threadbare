@@ -1,4 +1,4 @@
-[gd_scene load_steps=92 format=4 uid="uid://dxxyxhcoy1ew3"]
+[gd_scene load_steps=93 format=4 uid="uid://dxxyxhcoy1ew3"]
 
 [ext_resource type="TileSet" uid="uid://5lw06txu3syo" path="res://scenes/quests/story_quests/estation _echo_9/estation _echo_9_tileset.tres" id="1_0n5i6"]
 [ext_resource type="Texture2D" uid="uid://doc4qg7e3kgs" path="res://assets/third_party/tiny-swords/Terrain/Water/Water.png" id="2_0ugk3"]
@@ -41,6 +41,7 @@
 [ext_resource type="PackedScene" uid="uid://d37mebu7atru7" path="res://scenes/game_elements/characters/enemies/guard/guard.tscn" id="39_0vmc1"]
 [ext_resource type="Script" uid="uid://dnp0tjloec2d7" path="res://scenes/game_logic/stealth_game_logic.gd" id="40_0ntu8"]
 [ext_resource type="Texture2D" uid="uid://dgdaxtd0msmgx" path="res://scenes/quests/story_quests/estation _echo_9/2_sequence_puzzle/C1.png" id="41_138cb"]
+[ext_resource type="Script" uid="uid://c05bj177sf64q" path="res://scenes/quests/story_quests/estation _echo_9/2_sequence_puzzle/canvas_modulate.gd" id="42_0n5i6"]
 [ext_resource type="Texture2D" uid="uid://brhs5nem0w3fu" path="res://scenes/quests/story_quests/estation _echo_9/player_components/Tiles/warped_top_down_tech_lab_extension.png" id="43_qqxbw"]
 [ext_resource type="PackedScene" uid="uid://dn24k6mn2s44q" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
 
@@ -2249,7 +2250,7 @@ dialogue_title = &"well_done"
 visible = false
 position = Vector2(184, 434)
 direction = 1
-text = "First melody: yellow, green, blue."
+text = "Primera secuencia: amarillo, verde, azul."
 
 [node name="ScreenOverlay" type="CanvasLayer" parent="."]
 
@@ -2264,8 +2265,8 @@ metadata/_custom_type_script = "uid://x1mxt6bmei2o"
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer"]
 material = SubResource("ShaderMaterial_kla0l")
-position = Vector2(4.9999695, 1.9999695)
-scale = Vector2(0.99999994, 1.0180557)
+position = Vector2(-490, -463)
+scale = Vector2(1.6257813, 2.2069445)
 mesh = SubResource("QuadMesh_3op63")
 
 [node name="Signals" type="Node2D" parent="."]
@@ -2328,7 +2329,9 @@ curve = SubResource("Curve2D_0n5i6")
 script = ExtResource("40_0ntu8")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.481789, 0.48179, 0.481789, 1)
+color = Color(0.43660668, 0.43660668, 0.43660668, 1)
+script = ExtResource("42_0n5i6")
+tiempo_total = 120.0
 
 [node name="Ligth" type="Node2D" parent="."]
 

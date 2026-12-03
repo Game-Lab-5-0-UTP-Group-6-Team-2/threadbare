@@ -45,6 +45,14 @@ static var _translations: Array[Translation] = []
 @export var hud_imagination_texture: Texture2D
 @export var hud_spirit_texture: Texture2D
 
+## Cartel de instrucciones (el que muestra texto al acercarte). Vacío = se queda el original.
+@export var sign_texture: Texture2D
+## Cuánto se sube el texto del cartel para que no tape la imagen nueva.
+@export var sign_label_raise: float = 48.0
+
+## Marco del HUD de arriba (donde aparecen los 3 coleccionables). Vacío = se queda el original.
+@export var hud_frame_texture: Texture2D
+
 ## Tamaño de la doctora al estar quieta o caminar (1 = sin cambio). Menos de 1 la hace un poco más chica,
 ## para que no se vea más grande que cuando ataca. Súbelo o bájalo hasta que se vea parejo.
 @export var player_idle_walk_scale: float = 0.88
@@ -152,6 +160,8 @@ func _apply(node: Node) -> void:
 			push_warning("Echo9Skin: checkpoint_frames necesita las animaciones 'idle' y 'appear'.")
 	elif node is Player:
 		_setup_player(node)
+	elif _is_instruction_sign(node):
+		_style_sign(node)
 	elif node is Guard:
 		var frames: SpriteFrames = _frames_for_guard(node)
 		if frames != null:
@@ -252,15 +262,38 @@ func _setup_player(player: Player) -> void:
 	if sprite == null or sprite.has_meta(&"echo9_scaled"):
 		return
 	sprite.set_meta(&"echo9_scaled", true)
-	var base_scale: Vector2 = sprite.scale
-	var factor: float = player_idle_walk_scale
-	var update := func() -> void:
-		if sprite.animation == &"idle" or sprite.animation == &"walk":
-			sprite.scale = base_scale * factor
-		else:
-			sprite.scale = base_scale
-	sprite.animation_changed.connect(update)
-	update.call()
+	sprite.set_meta(&"echo9_base_scale", sprite.scale)
+	sprite.animation_changed.connect(_update_player_scale.bind(sprite))
+	_update_player_scale(sprite)
+
+
+func _update_player_scale(sprite: AnimatedSprite2D) -> void:
+	if not is_instance_valid(sprite) or not sprite.has_meta(&"echo9_base_scale"):
+		return
+	var base_scale: Vector2 = sprite.get_meta(&"echo9_base_scale")
+	if sprite.animation == &"idle" or sprite.animation == &"walk":
+		sprite.scale = base_scale * player_idle_walk_scale
+	else:
+		sprite.scale = base_scale
+
+
+## Mientras pruebas desde Godot: RePág / AvPág agrandan o achican a la doctora al caminar y el valor sale en "Salida".
+func _unhandled_key_input(event: InputEvent) -> void:
+	if not OS.is_debug_build():
+		return
+	var key := event as InputEventKey
+	if key == null or not key.pressed or key.echo:
+		return
+	if key.keycode != KEY_PAGEUP and key.keycode != KEY_PAGEDOWN:
+		return
+	player_idle_walk_scale = clampf(player_idle_walk_scale + (0.02 if key.keycode == KEY_PAGEUP else -0.02), 0.4, 1.2)
+	var scene_root: Node = owner if owner != null else get_parent()
+	if scene_root != null:
+		for player: Node in scene_root.find_children("*", "Player", true, false):
+			var sprite := player.get_node_or_null("PlayerSprite") as AnimatedSprite2D
+			if sprite != null:
+				_update_player_scale(sprite)
+	print("Echo9Skin: player_idle_walk_scale = %.2f   (cuando se vea bien, escríbelo en el nodo Echo9Skin de esta escena)" % player_idle_walk_scale)
 
 
 func _hud_texture_for(type: int) -> Texture2D:
@@ -277,6 +310,8 @@ func _hud_texture_for(type: int) -> Texture2D:
 ## Cambia los íconos del HUD de arriba. Los espacios vacíos muestran, en orden, el ícono de cada nivel:
 ## 1) módulo de sonido, 2) chip, 3) tubo de ensayo.
 func _apply_hud(scene_root: Node) -> void:
+	for panel: Node in scene_root.find_children("StoryQuestProgress*", "PanelContainer", true, false):
+		_style_hud_frame(panel as PanelContainer)
 	var slot_order: Array = [InventoryItem.ItemType.SPIRIT, InventoryItem.ItemType.MEMORY, InventoryItem.ItemType.IMAGINATION]
 	var slots: Array[Node] = scene_root.find_children("*", "ItemSlot", true, false)
 	for i in slots.size():
@@ -294,3 +329,56 @@ func _on_item_collected(_item: InventoryItem) -> void:
 	var scene_root: Node = owner if owner != null else get_parent()
 	if scene_root != null:
 		_apply_hud(scene_root)
+
+
+func _is_instruction_sign(node: Node) -> bool:
+	var script: Script = node.get_script()
+	return script != null and script.resource_path.ends_with("/props/sign/components/sign.gd")
+
+
+## Cartel de instrucciones con aspecto de terminal y globo de texto del juego.
+func _style_sign(sign_node: Node2D) -> void:
+	if sign_node.has_meta(&"echo9_styled"):
+		return
+	sign_node.set_meta(&"echo9_styled", true)
+	var appearance := sign_node.get_node_or_null("Appearance") as Sprite2D
+	if appearance != null and sign_texture != null:
+		appearance.texture = sign_texture
+		appearance.offset = Vector2(0.0, -sign_texture.get_height() / 2.0 + 4.0)
+		var container := sign_node.get_node_or_null("LabelContainer") as Control
+		if container != null:
+			container.offset_top -= sign_label_raise
+			container.offset_bottom -= sign_label_raise
+	var panel := sign_node.get_node_or_null("LabelContainer/PanelContainer") as PanelContainer
+	if panel != null:
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(0.04, 0.10, 0.16, 0.94)
+		box.border_color = Color(0.27, 0.80, 0.96)
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(6)
+		panel.add_theme_stylebox_override("panel", box)
+	var label := sign_node.get_node_or_null("LabelContainer/PanelContainer/MarginContainer/Label") as Label
+	if label != null:
+		label.add_theme_color_override("font_color", Color(0.80, 0.96, 1.0))
+
+
+## Marco propio para el HUD de arriba (en vez de la franja de hilos).
+func _style_hud_frame(panel: PanelContainer) -> void:
+	if panel == null or hud_frame_texture == null or panel.has_meta(&"echo9_styled"):
+		return
+	panel.set_meta(&"echo9_styled", true)
+	var box := StyleBoxTexture.new()
+	box.texture = hud_frame_texture
+	box.texture_margin_left = 24
+	box.texture_margin_top = 24
+	box.texture_margin_right = 24
+	box.texture_margin_bottom = 24
+	box.content_margin_left = 22
+	box.content_margin_right = 22
+	box.content_margin_top = 14
+	box.content_margin_bottom = 14
+	panel.add_theme_stylebox_override("panel", box)
+	panel.offset_left = -190.0
+	panel.offset_right = -10.0
+	panel.offset_top = 10.0
+	panel.offset_bottom = 74.0
