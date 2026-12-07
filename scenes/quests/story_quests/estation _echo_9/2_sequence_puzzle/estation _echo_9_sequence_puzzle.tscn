@@ -1,4 +1,4 @@
-[gd_scene load_steps=93 format=4 uid="uid://dxxyxhcoy1ew3"]
+[gd_scene load_steps=97 format=4 uid="uid://dxxyxhcoy1ew3"]
 
 [ext_resource type="TileSet" uid="uid://5lw06txu3syo" path="res://scenes/quests/story_quests/estation _echo_9/estation _echo_9_tileset.tres" id="1_0n5i6"]
 [ext_resource type="Texture2D" uid="uid://doc4qg7e3kgs" path="res://assets/third_party/tiny-swords/Terrain/Water/Water.png" id="2_0ugk3"]
@@ -44,6 +44,10 @@
 [ext_resource type="Script" uid="uid://c05bj177sf64q" path="res://scenes/quests/story_quests/estation _echo_9/2_sequence_puzzle/canvas_modulate.gd" id="42_0n5i6"]
 [ext_resource type="Texture2D" uid="uid://brhs5nem0w3fu" path="res://scenes/quests/story_quests/estation _echo_9/player_components/Tiles/warped_top_down_tech_lab_extension.png" id="43_qqxbw"]
 [ext_resource type="PackedScene" uid="uid://dn24k6mn2s44q" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
+[ext_resource type="Script" uid="uid://gff0yt6geeve" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_guard_facing.gd" id="e9_facing"]
+[ext_resource type="SpriteFrames" uid="uid://x7gdowt8ty3a" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_long/echo9_guard_long_frames.tres" id="e9_long"]
+[ext_resource type="SpriteFrames" uid="uid://d1unfdxhxurxp" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_long/echo9_guard_long_back_frames.tres" id="e9_long_back"]
+[ext_resource type="SpriteFrames" uid="uid://b322kir0c2mnv" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_long/echo9_guard_long_side_frames.tres" id="e9_long_side"]
 
 [sub_resource type="TileMapPattern" id="TileMapPattern_0wfyh"]
 tile_data = PackedInt32Array(0, 1, 0, 65536, 1, 1, 131072, 1, 2, 1, 65537, 0, 65537, 65537, 1, 131073, 65537, 2, 2, 131073, 0, 65538, 131073, 1, 131074, 131073, 2)
@@ -2293,8 +2297,15 @@ frame = 3
 
 [node name="GuardA" parent="GuardPatrol" node_paths=PackedStringArray("patrol_path") instance=ExtResource("39_0vmc1")]
 position = Vector2(-226, -484)
+sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Path2D")
 move_speed = 120.0
+
+[node name="Echo9GuardFacing" type="Node" parent="GuardPatrol/GuardA"]
+script = ExtResource("e9_facing")
+front_frames = ExtResource("e9_long")
+side_frames = ExtResource("e9_long_side")
+back_frames = ExtResource("e9_long_back")
 
 [node name="Path2D" type="Path2D" parent="GuardPatrol"]
 position = Vector2(-19, 8)
@@ -2302,8 +2313,15 @@ curve = SubResource("Curve2D_0vmc1")
 
 [node name="GuardB" parent="GuardPatrol" node_paths=PackedStringArray("patrol_path") instance=ExtResource("39_0vmc1")]
 position = Vector2(1374, -478)
+sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Path2D2")
 move_speed = 120.0
+
+[node name="Echo9GuardFacing" type="Node" parent="GuardPatrol/GuardB"]
+script = ExtResource("e9_facing")
+front_frames = ExtResource("e9_long")
+side_frames = ExtResource("e9_long_side")
+back_frames = ExtResource("e9_long_back")
 
 [node name="Path2D2" type="Path2D" parent="GuardPatrol"]
 position = Vector2(6, 2)
@@ -2311,16 +2329,30 @@ curve = SubResource("Curve2D_0ntu8")
 
 [node name="GuardC" parent="GuardPatrol" node_paths=PackedStringArray("patrol_path") instance=ExtResource("39_0vmc1")]
 position = Vector2(1362, 997)
+sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Path2D3")
 move_speed = 120.0
+
+[node name="Echo9GuardFacing" type="Node" parent="GuardPatrol/GuardC"]
+script = ExtResource("e9_facing")
+front_frames = ExtResource("e9_long")
+side_frames = ExtResource("e9_long_side")
+back_frames = ExtResource("e9_long_back")
 
 [node name="Path2D3" type="Path2D" parent="GuardPatrol"]
 curve = SubResource("Curve2D_138cb")
 
 [node name="GuardD" parent="GuardPatrol" node_paths=PackedStringArray("patrol_path") instance=ExtResource("39_0vmc1")]
 position = Vector2(-226, 994)
+sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Path2D4")
 move_speed = 200.0
+
+[node name="Echo9GuardFacing" type="Node" parent="GuardPatrol/GuardD"]
+script = ExtResource("e9_facing")
+front_frames = ExtResource("e9_long")
+side_frames = ExtResource("e9_long_side")
+back_frames = ExtResource("e9_long_back")
 
 [node name="Path2D4" type="Path2D" parent="GuardPatrol"]
 curve = SubResource("Curve2D_0n5i6")
@@ -2329,7 +2361,9 @@ curve = SubResource("Curve2D_0n5i6")
 script = ExtResource("40_0ntu8")
 
 [node name="CanvasModulate" type="CanvasModulate" parent="."]
-color = Color(0.43660668, 0.43660668, 0.43660668, 1)
+show_behind_parent = true
+top_level = true
+color = Color(0.19766536, 0.19766536, 0.19766536, 1)
 script = ExtResource("42_0n5i6")
 tiempo_total = 120.0
 
