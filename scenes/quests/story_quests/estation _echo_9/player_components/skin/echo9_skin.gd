@@ -45,6 +45,14 @@ static var _translations: Array[Translation] = []
 @export var hud_imagination_texture: Texture2D
 @export var hud_spirit_texture: Texture2D
 
+## Pasillos horizontales: tiempo (en segundos) que el guardia necesita ver a la doctora para detectarla.
+## El normal es 1.0; corriendo, ella cruza su campo de visión en unos 0.7 s y no la detectaba.
+## Con 0.45 ya no se puede pasar corriendo sin jugar con el sigilo. 0 = no cambiar.
+@export var horizontal_guard_detect_time: float = 0.45
+
+## Si es verdadero, el checkpoint solo guarda cuando interactúas con la tejedora (y no al pasar cerca).
+@export var checkpoints_need_interaction: bool = false
+
 ## Cartel de instrucciones (el que muestra texto al acercarte). Vacío = se queda el original.
 @export var sign_texture: Texture2D
 ## Cuánto se sube el texto del cartel para que no tape la imagen nueva.
@@ -158,11 +166,14 @@ func _apply(node: Node) -> void:
 			_swap_checkpoint_frames(node)
 		else:
 			push_warning("Echo9Skin: checkpoint_frames necesita las animaciones 'idle' y 'appear'.")
+	if node is Checkpoint and checkpoints_need_interaction:
+		_require_checkpoint_interaction(node)
 	elif node is Player:
 		_setup_player(node)
 	elif _is_instruction_sign(node):
 		_style_sign(node)
 	elif node is Guard:
+		_tune_guard_detection(node)
 		var frames: SpriteFrames = _frames_for_guard(node)
 		if frames != null:
 			node.sprite_frames = frames
@@ -382,3 +393,41 @@ func _style_hud_frame(panel: PanelContainer) -> void:
 	panel.offset_right = -10.0
 	panel.offset_top = 10.0
 	panel.offset_bottom = 74.0
+
+
+## En los pasillos largos y horizontales el guardia detecta más rápido, para que no se pueda pasar corriendo.
+func _tune_guard_detection(guard: Guard) -> void:
+	if horizontal_guard_detect_time <= 0.0 or guard.has_meta(&"echo9_tuned"):
+		return
+	var path: Path2D = guard.patrol_path
+	if path == null or path.curve == null:
+		return
+	var points: PackedVector2Array = path.curve.get_baked_points()
+	if points.size() < 2:
+		return
+	var lowest := Vector2(INF, INF)
+	var highest := Vector2(-INF, -INF)
+	for point: Vector2 in points:
+		var world: Vector2 = path.to_global(point)
+		lowest = lowest.min(world)
+		highest = highest.max(world)
+	var span: Vector2 = highest - lowest
+	if span.x > 400.0 and span.x > span.y * 3.0:
+		guard.set_meta(&"echo9_tuned", true)
+		guard.time_to_detect_player = horizontal_guard_detect_time
+		if guard.player_awareness != null:
+			guard.player_awareness.max_value = horizontal_guard_detect_time
+
+
+## Opcional: el checkpoint solo guarda al interactuar con la tejedora.
+func _require_checkpoint_interaction(checkpoint: Checkpoint) -> void:
+	if checkpoint.has_meta(&"echo9_interact"):
+		return
+	checkpoint.set_meta(&"echo9_interact", true)
+	checkpoint.set_deferred("monitoring", false)
+	checkpoint.sprite.visible = true
+	checkpoint.sprite.play(&"idle")
+	checkpoint.interact_area.disabled = false
+	checkpoint.interact_area.interaction_started.connect(
+		func(_player: Player, _from_right: bool) -> void: checkpoint.activate()
+	)
