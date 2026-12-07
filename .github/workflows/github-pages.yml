@@ -15,6 +15,7 @@ concurrency:
   group: ${{ github.workflow }}
 
 permissions:
+  actions: write
   contents: read
   pages: write
   id-token: write
@@ -26,6 +27,15 @@ jobs:
     name: Publish all branches to GitHub Pages
     runs-on: ubuntu-latest
     steps:
+      - name: Remove artifacts from earlier attempts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts" \
+            --jq '.artifacts[] | select(.name == "github-pages") | .id' |
+            while read -r artifact_id; do
+              gh api --method DELETE "repos/${GITHUB_REPOSITORY}/actions/artifacts/${artifact_id}"
+            done
       - uses: endlessm/amalgamate-pages@v2
         with:
           workflow_name: "Build and Export Game"
