@@ -84,3 +84,6 @@ scale = Vector2(2, 2)
 tile_set = ExtResource("99_echo9tech")
 
 [node name="Echo9Skin" parent="." instance=ExtResource("99_echo9skin")]
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.481789, 0.48179, 0.481789, 1)
