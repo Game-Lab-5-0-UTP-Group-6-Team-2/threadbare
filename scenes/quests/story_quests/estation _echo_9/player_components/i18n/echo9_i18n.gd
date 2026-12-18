@@ -35,6 +35,7 @@ const ES_TO_EN: Dictionary = {
 	"Acceso al sector de contención habilitado, Doctora Voss. Avance por los corredores.": "Containment sector access enabled, Doctor Voss. Advance through the corridors.",
 	"Primera secuencia: amarillo, verde, azul.": "First sequence: yellow, green, blue.",
 	"Compuerta sellada. Repite la clave de sonido para abrirla.": "Hatch sealed. Repeat the sound code to open it.",
+	"Progreso guardado automáticamente. Si caes, volverás aquí.": "Progress saved automatically. If you fall, you will come back here.",
 	"ESTACIÓN ECHO 9": "ECHO 9 STATION",
 	"CRÉDITOS": "CREDITS",
 	"Continuar": "Continue",

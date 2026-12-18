@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=4 uid="uid://rmfe2pculxq6"]
+[gd_scene load_steps=29 format=4 uid="uid://rmfe2pculxq6"]
 
 [ext_resource type="Script" uid="uid://x1mxt6bmei2o" path="res://scenes/ui_elements/cinematic/cinematic.gd" id="1_jf8sw"]
 [ext_resource type="Resource" uid="uid://dwwnlxem00h34" path="res://scenes/quests/story_quests/estation _echo_9/4_combat/estation _echo_9_combat_components/estation _echo_9_combat.dialogue" id="2_m7xfk"]
@@ -17,7 +17,10 @@
 [ext_resource type="Texture2D" uid="uid://brhs5nem0w3fu" path="res://scenes/quests/story_quests/estation _echo_9/player_components/Tiles/warped_top_down_tech_lab_extension.png" id="15_ha47q"]
 [ext_resource type="Shader" uid="uid://di1yvo812ri4x" path="res://scenes/quests/story_quests/estation _echo_9/1_intro/Shader/estation _echo_9_shader.gdshader" id="16_rpkn7"]
 [ext_resource type="PackedScene" uid="uid://dn24k6mn2s44q" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.tscn" id="99_echo9skin"]
-[ext_resource type="SpriteFrames" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/thrower/echo9_thrower_frames.tres" id="e9_thrower"]
+[ext_resource type="SpriteFrames" uid="uid://dgjws0g58ihfw" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/thrower/echo9_thrower_frames.tres" id="e9_thrower"]
+[ext_resource type="SpriteFrames" uid="uid://00n7c3j42qss" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/thrower/echo9_thrower_back_frames.tres" id="e9_thrower_back"]
+[ext_resource type="Script" uid="uid://dim67e7825x0b" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_thrower_facing.gd" id="e9_thrower_facing"]
+[ext_resource type="SpriteFrames" uid="uid://db3vs7poif56o" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/thrower/echo9_thrower_side_frames.tres" id="e9_thrower_side"]
 
 [sub_resource type="Resource" id="Resource_a51xm"]
 script = ExtResource("11_wyinu")
@@ -673,39 +676,81 @@ position_smoothing_enabled = true
 editor_draw_limits = true
 
 [node name="ThrowingNPC" parent="OnTheGround" instance=ExtResource("7_5k1je")]
-sprite_frames = ExtResource("e9_thrower")
 position = Vector2(156, 173)
+sprite_frames = ExtResource("e9_thrower")
 projectile_sprite_frames = ExtResource("9_fx3pg")
+
+[node name="Echo9ThrowerFacing" type="Node" parent="OnTheGround/ThrowingNPC"]
+script = ExtResource("e9_thrower_facing")
+front_frames = ExtResource("e9_thrower")
+side_frames = ExtResource("e9_thrower_side")
+back_frames = ExtResource("e9_thrower_back")
 
 [node name="ThrowingNPC6" parent="OnTheGround" instance=ExtResource("7_5k1je")]
-sprite_frames = ExtResource("e9_thrower")
 position = Vector2(1105, 103)
+sprite_frames = ExtResource("e9_thrower")
 projectile_sprite_frames = ExtResource("9_fx3pg")
+
+[node name="Echo9ThrowerFacing" type="Node" parent="OnTheGround/ThrowingNPC6"]
+script = ExtResource("e9_thrower_facing")
+front_frames = ExtResource("e9_thrower")
+side_frames = ExtResource("e9_thrower_side")
+back_frames = ExtResource("e9_thrower_back")
 
 [node name="ThrowingNPC7" parent="OnTheGround" instance=ExtResource("7_5k1je")]
-sprite_frames = ExtResource("e9_thrower")
 position = Vector2(1372, -431)
+sprite_frames = ExtResource("e9_thrower")
 projectile_sprite_frames = ExtResource("9_fx3pg")
+
+[node name="Echo9ThrowerFacing" type="Node" parent="OnTheGround/ThrowingNPC7"]
+script = ExtResource("e9_thrower_facing")
+front_frames = ExtResource("e9_thrower")
+side_frames = ExtResource("e9_thrower_side")
+back_frames = ExtResource("e9_thrower_back")
 
 [node name="ThrowingNPC4" parent="OnTheGround" instance=ExtResource("7_5k1je")]
-sprite_frames = ExtResource("e9_thrower")
 position = Vector2(83, 617)
+sprite_frames = ExtResource("e9_thrower")
 projectile_sprite_frames = ExtResource("9_fx3pg")
+
+[node name="Echo9ThrowerFacing" type="Node" parent="OnTheGround/ThrowingNPC4"]
+script = ExtResource("e9_thrower_facing")
+front_frames = ExtResource("e9_thrower")
+side_frames = ExtResource("e9_thrower_side")
+back_frames = ExtResource("e9_thrower_back")
 
 [node name="ThrowingNPC3" parent="OnTheGround" instance=ExtResource("7_5k1je")]
-sprite_frames = ExtResource("e9_thrower")
 position = Vector2(994, -115)
+sprite_frames = ExtResource("e9_thrower")
 projectile_sprite_frames = ExtResource("9_fx3pg")
+
+[node name="Echo9ThrowerFacing" type="Node" parent="OnTheGround/ThrowingNPC3"]
+script = ExtResource("e9_thrower_facing")
+front_frames = ExtResource("e9_thrower")
+side_frames = ExtResource("e9_thrower_side")
+back_frames = ExtResource("e9_thrower_back")
 
 [node name="ThrowingNPC2" parent="OnTheGround" instance=ExtResource("7_5k1je")]
-sprite_frames = ExtResource("e9_thrower")
 position = Vector2(154, -141)
+sprite_frames = ExtResource("e9_thrower")
 projectile_sprite_frames = ExtResource("9_fx3pg")
 
+[node name="Echo9ThrowerFacing" type="Node" parent="OnTheGround/ThrowingNPC2"]
+script = ExtResource("e9_thrower_facing")
+front_frames = ExtResource("e9_thrower")
+side_frames = ExtResource("e9_thrower_side")
+back_frames = ExtResource("e9_thrower_back")
+
 [node name="ThrowingNPC5" parent="OnTheGround" instance=ExtResource("7_5k1je")]
-sprite_frames = ExtResource("e9_thrower")
 position = Vector2(898, 715)
+sprite_frames = ExtResource("e9_thrower")
 projectile_sprite_frames = ExtResource("9_fx3pg")
+
+[node name="Echo9ThrowerFacing" type="Node" parent="OnTheGround/ThrowingNPC5"]
+script = ExtResource("e9_thrower_facing")
+front_frames = ExtResource("e9_thrower")
+side_frames = ExtResource("e9_thrower_side")
+back_frames = ExtResource("e9_thrower_back")
 
 [node name="Target" parent="OnTheGround" instance=ExtResource("8_mv87b")]
 position = Vector2(53, 375)

@@ -16,6 +16,7 @@ static var _language: String = ""
 static var _original_locale: String = ""
 static var _locale_saved: bool = false
 static var _translations: Array[Translation] = []
+static var _toasted: Dictionary = {}
 
 ## Cuadros de la tejedora. Debe tener las animaciones "idle" y "appear" (esta última sin loop).
 ## Si se deja vacío, se queda la tejedora original.
@@ -53,6 +54,17 @@ static var _translations: Array[Translation] = []
 ## Si es verdadero, el checkpoint solo guarda cuando interactúas con la tejedora (y no al pasar cerca).
 @export var checkpoints_need_interaction: bool = false
 
+## Aviso en pantalla cuando un checkpoint guarda el progreso solo (al acercarte, sin pulsar nada).
+@export var checkpoint_toast_enabled: bool = true
+
+## Luz de los guardias: más fuerte y de otro color para que se distinga de las demás luces.
+@export var guard_light_energy: float = 2.0
+@export var guard_light_color: Color = Color(1.0, 0.62, 0.35, 1.0)
+
+## Tamaño del texto y ancho del cartel de instrucciones.
+@export var sign_font_size: int = 30
+@export var sign_label_width: float = 380.0
+
 ## Cartel de instrucciones (el que muestra texto al acercarte). Vacío = se queda el original.
 @export var sign_texture: Texture2D
 ## Cuánto se sube el texto del cartel para que no tape la imagen nueva.
@@ -78,6 +90,11 @@ static var _translations: Array[Translation] = []
 
 ## Cuadro de diálogo propio. Déjalo vacío para usar el cuadro original.
 @export_file("*.tscn") var balloon_scene: String = "res://scenes/quests/story_quests/estation _echo_9/player_components/ui/estation _echo_9_balloon.tscn"
+
+
+## Se llama al empezar la misión desde el menú: los avisos de guardado vuelven a mostrarse.
+static func reset_session() -> void:
+	_toasted.clear()
 
 
 ## Elige el idioma de todo el juego: "es" (español) o "en" (inglés).
@@ -161,6 +178,8 @@ func _ready() -> void:
 
 
 func _apply(node: Node) -> void:
+	if node is Checkpoint:
+		_watch_checkpoint(node)
 	if node is Checkpoint and checkpoint_frames != null:
 		if checkpoint_frames.has_animation(&"idle") and checkpoint_frames.has_animation(&"appear"):
 			_swap_checkpoint_frames(node)
@@ -174,6 +193,7 @@ func _apply(node: Node) -> void:
 		_style_sign(node)
 	elif node is Guard:
 		_tune_guard_detection(node)
+		_boost_guard_light(node)
 		var frames: SpriteFrames = _frames_for_guard(node)
 		if frames != null:
 			node.sprite_frames = frames
@@ -358,8 +378,12 @@ func _style_sign(sign_node: Node2D) -> void:
 		appearance.offset = Vector2(0.0, -sign_texture.get_height() / 2.0 + 4.0)
 		var container := sign_node.get_node_or_null("LabelContainer") as Control
 		if container != null:
-			container.offset_top -= sign_label_raise
-			container.offset_bottom -= sign_label_raise
+			# El globo de texto queda justo encima del cartel y crece hacia arriba.
+			var bottom: float = -(float(sign_texture.get_height()) + 4.0)
+			container.offset_left = -(sign_label_width / 2.0 + 28.0)
+			container.offset_right = sign_label_width / 2.0 + 28.0
+			container.offset_bottom = bottom
+			container.offset_top = bottom - 360.0
 	var panel := sign_node.get_node_or_null("LabelContainer/PanelContainer") as PanelContainer
 	if panel != null:
 		var box := StyleBoxFlat.new()
@@ -371,6 +395,9 @@ func _style_sign(sign_node: Node2D) -> void:
 	var label := sign_node.get_node_or_null("LabelContainer/PanelContainer/MarginContainer/Label") as Label
 	if label != null:
 		label.add_theme_color_override("font_color", Color(0.80, 0.96, 1.0))
+		label.add_theme_font_size_override("font_size", sign_font_size)
+		label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		label.custom_minimum_size = Vector2(sign_label_width, 0.0)
 
 
 ## Marco propio para el HUD de arriba (en vez de la franja de hilos).
@@ -431,3 +458,65 @@ func _require_checkpoint_interaction(checkpoint: Checkpoint) -> void:
 	checkpoint.interact_area.interaction_started.connect(
 		func(_player: Player, _from_right: bool) -> void: checkpoint.activate()
 	)
+
+
+## Luz del guardia más visible (y de otro color que las luces del nivel).
+func _boost_guard_light(guard: Guard) -> void:
+	for light: Node in guard.find_children("*", "PointLight2D", true, false):
+		var point_light := light as PointLight2D
+		point_light.energy = guard_light_energy
+		point_light.color = guard_light_color
+
+
+## Avisa cuando un checkpoint guarda el progreso solo.
+func _watch_checkpoint(checkpoint: Checkpoint) -> void:
+	if not checkpoint_toast_enabled or checkpoint.has_meta(&"echo9_toast"):
+		return
+	checkpoint.set_meta(&"echo9_toast", true)
+	checkpoint.body_entered.connect(_on_checkpoint_entered.bind(checkpoint))
+
+
+func _on_checkpoint_entered(body: Node2D, checkpoint: Checkpoint) -> void:
+	if not body is Player:
+		return
+	var key: String = String(get_tree().current_scene.scene_file_path) + ":" + String(checkpoint.name)
+	if _toasted.has(key):
+		return
+	_toasted[key] = true
+	_show_toast("Progreso guardado automáticamente. Si caes, volverás aquí.")
+
+
+func _show_toast(message: String) -> void:
+	var layer := CanvasLayer.new()
+	layer.layer = 90
+	add_child(layer)
+	var holder := CenterContainer.new()
+	holder.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	holder.offset_top = 24.0
+	holder.offset_bottom = 120.0
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(holder)
+	var panel := PanelContainer.new()
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var box := StyleBoxFlat.new()
+	box.bg_color = Color(0.04, 0.10, 0.16, 0.94)
+	box.border_color = Color(0.27, 0.80, 0.96)
+	box.set_border_width_all(2)
+	box.set_corner_radius_all(8)
+	box.content_margin_left = 22.0
+	box.content_margin_right = 22.0
+	box.content_margin_top = 12.0
+	box.content_margin_bottom = 12.0
+	panel.add_theme_stylebox_override("panel", box)
+	var label := Label.new()
+	label.text = message
+	label.add_theme_font_size_override("font_size", 26)
+	label.add_theme_color_override("font_color", Color(0.82, 0.96, 1.0))
+	panel.add_child(label)
+	holder.add_child(panel)
+	panel.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(panel, "modulate:a", 1.0, 0.25)
+	tween.tween_interval(3.0)
+	tween.tween_property(panel, "modulate:a", 0.0, 0.6)
+	tween.tween_callback(layer.queue_free)

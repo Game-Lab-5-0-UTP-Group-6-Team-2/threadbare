@@ -16,6 +16,7 @@ var _leaving: bool = false
 
 func _ready() -> void:
 	SOUND_DOOR.reset_progress()
+	SKIN.reset_session()
 	_language_page.visible = true
 	_credits_page.visible = false
 	_spanish_button.pressed.connect(_choose_language.bind("es"))

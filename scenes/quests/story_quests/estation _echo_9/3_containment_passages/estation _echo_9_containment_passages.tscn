@@ -626,119 +626,119 @@ texture = ExtResource("1_5m40t")
 [sub_resource type="TileSet" id="TileSet_nk73w"]
 sources/0 = SubResource("TileSetAtlasSource_6dfrd")
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -13153.843, -29075.469, 0, 0, 0, 0, -11452.621, 2565.4844, 0, 0, 0, 0, -6393.965, -21806.61, 0, 0, 0, 0, -10444.49, -21806.61, 0, 0, 0, 0, -3513.5908, 3848.2344, 0, 0, 0, 0, -2073.4033, -17103.219, 0, 0, 0, 0, 869.977, 0.014)
+"points": PackedVector2Array(0, 0, 0, 0, -1412.85, -0.17, 0, 0, 0, 0, 35.15, -0.17)
 }
-point_count = 7
+point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 220.581, 11.908, 0, 0, 0, 0, 209.774, 56.708, 0, 0, 0, 0, 213.597, 70.103, 0, 0, 0, 0, 231.754, 126.552, 0, 0, 0, 0, 216.538, 164.944, 0, 0, 0, 0, -0.54, 167.118, 0, 0, 0, 0, 3.147, 79.72, 0, 0, 0, 0, -1.773, 56.438, 0, 0, 0, 0, -5.246, 25.04, 0, 0, 0, 0, 1.086, -5.621, 0, 0, 0, 0, 57.888, -35.481, 0, 0, 0, 0, 132.762, -34.317, 0, 0, 0, 0, 186.75, -40.882, 0, 0, 0, 0, 197.351, -21.747, 0, 0, 0, 0, 204.996, -21.747, 0, 0, 0, 0, 221.242, 2.172)
+"points": PackedVector2Array(0, 0, 0, 0, 220.581, 11.908, 0, 0, 0, 0, 222.75415, 56.11786, 0, 0, 0, 0, 227.75415, 75.11786, 0, 0, 0, 0, 231.754, 126.552, 0, 0, 0, 0, 216.538, 164.944, 0, 0, 0, 0, -0.54, 167.118, 0, 0, 0, 0, 3.147, 79.72, 0, 0, 0, 0, -1.773, 56.438, 0, 0, 0, 0, -5.246, 25.04, 0, 0, 0, 0, 1.086, -5.621, 0, 0, 0, 0, 0.7541504, -36.88214, 0, 0, 0, 0, 57.888, -35.481, 0, 0, 0, 0, 132.762, -34.317, 0, 0, 0, 0, 186.75, -40.882, 0, 0, 0, 0, 210.75415, -37.88214, 0, 0, 0, 0, 231.75415, -34.88214, 0, 0, 0, 0, 221.242, 2.172)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath2"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath14"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -2697.7668, 8596496, 0, 0, 0, 0, -2313.255, -3562048, 0, 0, 0, 0, -1997.6437, 17929840, 0, 0, 0, 0, 3.757, 0.03, 0, 0, 0, 0, 3.757, 0.032, 0, 0, 0, 0, 3.757, 0.032, 0, 0, 0, 0, 3.757, 0.033, 0, 0, 0, 0, 1038.844, 0.014)
+"points": PackedVector2Array(0, 0, 0, 0, -812.39, -84, 0, 0, 0, 0, 883.61, -84)
 }
-point_count = 8
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath2"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath2"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 227.711, 14.861, 0, 0, 0, 0, 216.554, 70.767, 0, 0, 0, 0, 220.5, 87.483, 0, 0, 0, 0, 239.245, 157.927, 0, 0, 0, 0, 223.537, 205.836, 0, 0, 0, 0, -0.557, 208.549, 0, 0, 0, 0, 3.249, 99.484, 0, 0, 0, 0, -1.831, 70.43, 0, 0, 0, 0, -5.415, 31.248, 0, 0, 0, 0, 1.121, -7.015, 0, 0, 0, 0, 59.759, -44.278, 0, 0, 0, 0, 137.053, -42.825, 0, 0, 0, 0, 192.787, -51.018, 0, 0, 0, 0, 203.729, -27.138, 0, 0, 0, 0, 211.622, -27.138, 0, 0, 0, 0, 228.393, 2.711)
+"points": PackedVector2Array(0, 0, 0, 0, 230.31, 62.77, 0, 0, 0, 0, 221.68, 122.36, 0, 0, 0, 0, 197.1, 172.89, 0, 0, 0, 0, 160.31, 206.65, 0, 0, 0, 0, 116.91, 218.51, 0, 0, 0, 0, 73.52, 206.65, 0, 0, 0, 0, 36.73, 172.89, 0, 0, 0, 0, 12.15, 122.36, 0, 0, 0, 0, 3.52, 62.77, 0, 0, 0, 0, 12.15, 3.17, 0, 0, 0, 0, 36.73, -47.36, 0, 0, 0, 0, 73.52, -81.12, 0, 0, 0, 0, 116.91, -92.97, 0, 0, 0, 0, 160.31, -81.12, 0, 0, 0, 0, 197.1, -47.36, 0, 0, 0, 0, 221.68, 3.17, 0, 0, 0, 0, 230.31, 62.77)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath3"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath3"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 232.061, 16.059, 0, 0, 0, 0, 220.691, 76.473, 0, 0, 0, 0, 224.713, 94.537, 0, 0, 0, 0, 243.815, 170.661, 0, 0, 0, 0, 227.808, 222.434, 0, 0, 0, 0, -0.568, 225.366, 0, 0, 0, 0, 3.311, 107.506, 0, 0, 0, 0, -1.866, 76.109, 0, 0, 0, 0, -5.519, 33.768, 0, 0, 0, 0, 1.143, -7.581, 0, 0, 0, 0, 60.901, -47.848, 0, 0, 0, 0, 139.671, -46.278, 0, 0, 0, 0, 196.469, -55.131, 0, 0, 0, 0, 207.621, -29.327, 0, 0, 0, 0, 215.664, -29.327, 0, 0, 0, 0, 232.756, 2.93)
+"points": PackedVector2Array(0, 0, 0, 0, 252.17, 77.12, 0, 0, 0, 0, 242.04, 146.89, 0, 0, 0, 0, 213.21, 206.04, 0, 0, 0, 0, 170.05, 245.56, 0, 0, 0, 0, 119.15, 259.44, 0, 0, 0, 0, 68.24, 245.56, 0, 0, 0, 0, 25.09, 206.04, 0, 0, 0, 0, -3.75, 146.89, 0, 0, 0, 0, -13.87, 77.12, 0, 0, 0, 0, -3.75, 7.35, 0, 0, 0, 0, 25.09, -51.8, 0, 0, 0, 0, 68.24, -91.33, 0, 0, 0, 0, 119.15, -105.21, 0, 0, 0, 0, 170.05, -91.33, 0, 0, 0, 0, 213.21, -51.8, 0, 0, 0, 0, 242.04, 7.35, 0, 0, 0, 0, 252.17, 77.12)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath3"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath3"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -985.99713, -8652.602, 0, 0, 0, 0, 5.815796, -7210.5, 0, 0, 0, 0, 3.732, 0.032, 0, 0, 0, 0, 3.732, 0.032, 0, 0, 0, 0, 3.732, 0.033, 0, 0, 0, 0, 1031.756, 0.014)
+"points": PackedVector2Array(0, 0, 0, 0, -842.93, -22.7, 0, 0, 0, 0, 837.07, -22.7)
 }
-point_count = 6
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath4"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath4"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 193.59, 10.712, 0, 0, 0, 0, 184.106, 51.011, 0, 0, 0, 0, 187.46, 63.061, 0, 0, 0, 0, 203.396, 113.839, 0, 0, 0, 0, 190.042, 148.374, 0, 0, 0, 0, -0.474, 150.33, 0, 0, 0, 0, 2.762, 71.712, 0, 0, 0, 0, -1.556, 50.768, 0, 0, 0, 0, -4.604, 22.525, 0, 0, 0, 0, 0.953, -5.057, 0, 0, 0, 0, 50.805, -31.917, 0, 0, 0, 0, 116.516, -30.869, 0, 0, 0, 0, 163.899, -36.775, 0, 0, 0, 0, 173.202, -19.562, 0, 0, 0, 0, 179.912, -19.562, 0, 0, 0, 0, 194.17, 1.954)
+"points": PackedVector2Array(0, 0, 0, 0, 204.28, 40.78, 0, 0, 0, 0, 196.6, 78.73, 0, 0, 0, 0, 174.73, 110.9, 0, 0, 0, 0, 142, 132.39, 0, 0, 0, 0, 103.4, 139.94, 0, 0, 0, 0, 64.79, 132.39, 0, 0, 0, 0, 32.06, 110.9, 0, 0, 0, 0, 10.2, 78.73, 0, 0, 0, 0, 2.52, 40.78, 0, 0, 0, 0, 10.2, 2.83, 0, 0, 0, 0, 32.06, -29.34, 0, 0, 0, 0, 64.79, -50.84, 0, 0, 0, 0, 103.4, -58.39, 0, 0, 0, 0, 142, -50.84, 0, 0, 0, 0, 174.73, -29.34, 0, 0, 0, 0, 196.6, 2.83, 0, 0, 0, 0, 204.28, 40.78)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath4"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath4"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -3593.6035, 77.45105, 0, 0, 0, 0, -1075.8701, -11.028198, 0, 0, 0, 0, -847.53125, 67.619995, 0, 0, 0, 0, 3.497, 0.032, 0, 0, 0, 0, 3.497, 0.033, 0, 0, 0, 0, 966.841, 0.014)
+"points": PackedVector2Array(0, 0, 0, 0, -1140.09, 0.03, 0, 0, 0, 0, 259.91, 0.03)
 }
-point_count = 6
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath6"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath6"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -659.05664, 211.40918, 0, 0, 0, 0, 2.99, 0.025, 0, 0, 0, 0, 2.99, 0.027, 0, 0, 0, 0, 2.99, 0.027, 0, 0, 0, 0, 2.99, 0.027, 0, 0, 0, 0, 427.8977, 211.40918, 0, 0, 0, 0, 920.12744, 51.050293)
+"points": PackedVector2Array(0, 0, 0, 0, -464.84, 8.01, 0, 0, 0, 0, 663.16, 8.01)
 }
-point_count = 7
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath7"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath7"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 91.94203, -201, 0, 0, 0, 0, -18.040894, -96.48761, 0, 0, 0, 0, 0.75362396, 468, 0, 0, 0, 0, 6.782608, 1150, 0, 0, 0, 0, 100.985504, 816, 0, 0, 0, 0, 104, 1765, 0, 0, 0, 0, 101.73912, 167)
+"points": PackedVector2Array(0, 0, 0, 0, 114, -145, 0, 0, 0, 0, 114, 1703)
 }
-point_count = 7
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath8"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath8"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -35.12155, -198.69165, 0, 0, 0, 0, -75.62314, -78.62915, 0, 0, 0, 0, 3.9335632, 138.62671, 0, 0, 0, 0, -76.105316, 563.99084, 0, 0, 0, 0, 4.415741, 526.83057, 0, 0, 0, 0, -36.568024, 686.912, 0, 0, 0, 0, -74.658844, 318.14868)
+"points": PackedVector2Array(0, 0, 0, 0, -147.84, -291.53, 0, 0, 0, 0, -147.84, 1140.47)
 }
-point_count = 7
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath9"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath9"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 33.623474, -185.45337, 0, 0, 0, 0, 71.84955, -2.1972656, 0, 0, 0, 0, 25.608337, 1265.5754, 0, 0, 0, 0, 73.69916, 541.56323, 0, 0, 0, 0, -12.001221, 863.0127, 0, 0, 0, 0, -17.55017, 67.90088)
+"points": PackedVector2Array(0, 0, 0, 0, -23.36, -128.43, 0, 0, 0, 0, -23.36, 1199.57)
 }
-point_count = 6
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath10"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath10"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 8.906883, -172.31714, 0, 0, 0, 0, 8.781265, 108.11951, 0, 0, 0, 0, -0.5148773, 232.69592, 0, 0, 0, 0, 9.220947, 409.7843, 0, 0, 0, 0, -0.6404953, 395.25977, 0, 0, 0, 0, 4.572876, 620.39124, 0, 0, 0, 0, -0.5776825, -7.518799)
+"points": PackedVector2Array(0, 0, 0, 0, 63.06, -251.15, 0, 0, 0, 0, 63.06, 1044.85)
 }
-point_count = 7
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath11"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath11"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -62.9209, -314.85376, 0, 0, 0, 0, 0, 580.243, 0, 0, 0, 0, 0, 614.009, 0, 0, 0, 0, 0, 609.811, 0, 0, 0, 0, 0, 628.656, 0, 0, 0, 0, 0.138, 274.221)
+"points": PackedVector2Array(0, 0, 0, 0, -16, -473.59, 0, 0, 0, 0, -16, 950.41)
 }
-point_count = 6
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath13"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath13"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -9.535, -469.319, 0, 0, 0, 0, -0.13839722, -361.03943, 0, 0, 0, 0, -9.327744, -147.61841, 0, 0, 0, 0, -0.00021362305, 131.71191, 0, 0, 0, 0, -9.811386, 276.08484, 0, 0, 0, 0, -0.00021362305, 442.4276, 0, 0, 0, 0, -9.811386, 626.0325, 0, 0, 0, 0, 0.34526062, 730.3889, 0, 0, 0, 0, 0.34526062, 1476.5776, 0, 0, 0, 0, 0.34526062, 1080.3367, 0, 0, 0, 0, -8.844086, 1271.0029, 0, 0, 0, 0, -4.0766907, 1649.9822, 0, 0, 0, 0, -9.535019, 820.6221)
+"points": PackedVector2Array(0, 0, 0, 0, -139, -542.14, 0, 0, 0, 0, -139, 2041.86)
 }
-point_count = 13
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath12"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath12"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 54.353638, -209.7414, 0, 0, 0, 0, 113.18164, 97.84332, 0, 0, 0, 0, 47.395386, 1108.904, 0, 0, 0, 0, -0.04663086, 361.7708, 0, 0, 0, 0, 113.18164, 769.56866, 0, 0, 0, 0, -4.4744873, -62.89447)
+"points": PackedVector2Array(0, 0, 0, 0, 85.93, -131.39, 0, 0, 0, 0, 85.93, 972.61)
 }
-point_count = 6
+point_count = 2
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath5"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath5"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 204.759, 11.883, 0, 0, 0, 0, 194.727, 56.586, 0, 0, 0, 0, 198.276, 69.952, 0, 0, 0, 0, 215.13, 126.28, 0, 0, 0, 0, 201.006, 164.59, 0, 0, 0, 0, -0.501, 166.759, 0, 0, 0, 0, 2.922, 79.549, 0, 0, 0, 0, -1.646, 56.317, 0, 0, 0, 0, -4.87, 24.987, 0, 0, 0, 0, 1.008, -5.609, 0, 0, 0, 0, 53.736, -35.405, 0, 0, 0, 0, 123.239, -34.243, 0, 0, 0, 0, 173.355, -40.794, 0, 0, 0, 0, 183.195, -21.7, 0, 0, 0, 0, 190.292, -21.7, 0, 0, 0, 0, 205.372, 2.168)
+"points": PackedVector2Array(0, 0, 0, 0, 215.13, 58.98, 0, 0, 0, 0, 206.76, 101.36, 0, 0, 0, 0, 182.91, 137.28, 0, 0, 0, 0, 147.23, 161.28, 0, 0, 0, 0, 105.13, 169.71, 0, 0, 0, 0, 63.03, 161.28, 0, 0, 0, 0, 27.35, 137.28, 0, 0, 0, 0, 3.5, 101.36, 0, 0, 0, 0, -4.87, 58.98, 0, 0, 0, 0, 3.5, 16.61, 0, 0, 0, 0, 27.35, -19.32, 0, 0, 0, 0, 63.03, -43.32, 0, 0, 0, 0, 105.13, -51.75, 0, 0, 0, 0, 147.23, -43.32, 0, 0, 0, 0, 182.91, -19.32, 0, 0, 0, 0, 206.76, 16.61, 0, 0, 0, 0, 215.13, 58.98)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath6"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath6"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 210.343, 13.569, 0, 0, 0, 0, 200.038, 64.615, 0, 0, 0, 0, 203.683, 79.877, 0, 0, 0, 0, 220.998, 144.196, 0, 0, 0, 0, 206.488, 187.941, 0, 0, 0, 0, -0.515, 190.418, 0, 0, 0, 0, 3.001, 90.835, 0, 0, 0, 0, -1.691, 64.307, 0, 0, 0, 0, -5.002, 28.532, 0, 0, 0, 0, 1.036, -6.405, 0, 0, 0, 0, 55.202, -40.428, 0, 0, 0, 0, 126.6, -39.101, 0, 0, 0, 0, 178.083, -46.582, 0, 0, 0, 0, 188.191, -24.779, 0, 0, 0, 0, 195.481, -24.779, 0, 0, 0, 0, 210.973, 2.475)
+"points": PackedVector2Array(0, 0, 0, 0, 244.39, 55.92, 0, 0, 0, 0, 235.53, 116.64, 0, 0, 0, 0, 210.3, 168.12, 0, 0, 0, 0, 172.54, 202.51, 0, 0, 0, 0, 128, 214.59, 0, 0, 0, 0, 83.46, 202.51, 0, 0, 0, 0, 45.7, 168.12, 0, 0, 0, 0, 20.47, 116.64, 0, 0, 0, 0, 11.61, 55.92, 0, 0, 0, 0, 20.47, -4.8, 0, 0, 0, 0, 45.7, -56.28, 0, 0, 0, 0, 83.46, -90.68, 0, 0, 0, 0, 128, -102.75, 0, 0, 0, 0, 172.54, -90.68, 0, 0, 0, 0, 210.3, -56.28, 0, 0, 0, 0, 235.53, -4.8, 0, 0, 0, 0, 244.39, 55.92)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath7"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath7"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 177.768, 17.65, 0, 0, 0, 0, 169.059, 84.047, 0, 0, 0, 0, 172.139, 103.9, 0, 0, 0, 0, 186.772, 187.564, 0, 0, 0, 0, 174.51, 244.464, 0, 0, 0, 0, -0.435, 247.687, 0, 0, 0, 0, 2.536, 118.154, 0, 0, 0, 0, -1.429, 83.647, 0, 0, 0, 0, -4.228, 37.112, 0, 0, 0, 0, 0.875, -8.331, 0, 0, 0, 0, 46.653, -52.587, 0, 0, 0, 0, 106.994, -50.861, 0, 0, 0, 0, 150.504, -60.592, 0, 0, 0, 0, 159.047, -32.231, 0, 0, 0, 0, 165.208, -32.231, 0, 0, 0, 0, 178.301, 3.22)
+"points": PackedVector2Array(0, 0, 0, 0, 223.15, 85.55, 0, 0, 0, 0, 213.41, 137.04, 0, 0, 0, 0, 185.69, 180.7, 0, 0, 0, 0, 144.21, 209.87, 0, 0, 0, 0, 95.27, 220.11, 0, 0, 0, 0, 46.34, 209.87, 0, 0, 0, 0, 4.85, 180.7, 0, 0, 0, 0, -22.87, 137.04, 0, 0, 0, 0, -32.6, 85.55, 0, 0, 0, 0, -22.87, 34.05, 0, 0, 0, 0, 4.85, -9.6, 0, 0, 0, 0, 46.34, -38.77, 0, 0, 0, 0, 95.27, -49.02, 0, 0, 0, 0, 144.21, -38.77, 0, 0, 0, 0, 185.69, -9.6, 0, 0, 0, 0, 213.41, 34.05, 0, 0, 0, 0, 223.15, 85.55)
 }
-point_count = 16
+point_count = 17
 
 [sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath8"]
 _data = {
@@ -746,89 +746,89 @@ _data = {
 }
 point_count = 16
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath11"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath11"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 243.85, 16.886, 0, 0, 0, 0, 231.903, 80.412, 0, 0, 0, 0, 236.128, 99.406, 0, 0, 0, 0, 256.201, 179.451, 0, 0, 0, 0, 239.38, 233.891, 0, 0, 0, 0, -0.597, 236.974, 0, 0, 0, 0, 3.479, 113.043, 0, 0, 0, 0, -1.96, 80.029, 0, 0, 0, 0, -5.799, 35.507, 0, 0, 0, 0, 1.201, -7.971, 0, 0, 0, 0, 63.995, -50.313, 0, 0, 0, 0, 146.766, -48.661, 0, 0, 0, 0, 206.45, -57.971, 0, 0, 0, 0, 218.169, -30.837, 0, 0, 0, 0, 226.62, -30.837, 0, 0, 0, 0, 244.58, 3.08)
+"points": PackedVector2Array(0, 0, 0, 0, 252.13, 97.5, 0, 0, 0, 0, 241.86, 152.24, 0, 0, 0, 0, 212.61, 198.65, 0, 0, 0, 0, 168.84, 229.66, 0, 0, 0, 0, 117.2, 240.55, 0, 0, 0, 0, 65.57, 229.66, 0, 0, 0, 0, 21.79, 198.65, 0, 0, 0, 0, -7.46, 152.24, 0, 0, 0, 0, -17.73, 97.5, 0, 0, 0, 0, -7.46, 42.76, 0, 0, 0, 0, 21.79, -3.65, 0, 0, 0, 0, 65.57, -34.66, 0, 0, 0, 0, 117.2, -45.55, 0, 0, 0, 0, 168.84, -34.66, 0, 0, 0, 0, 212.61, -3.65, 0, 0, 0, 0, 241.86, 42.76, 0, 0, 0, 0, 252.13, 97.5)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath14"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath14"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 285.732, 17.512, 0, 0, 0, 0, 271.733, 83.39, 0, 0, 0, 0, 276.685, 103.088, 0, 0, 0, 0, 300.205, 186.097, 0, 0, 0, 0, 280.495, 242.553, 0, 0, 0, 0, -0.699, 245.75, 0, 0, 0, 0, 4.077, 117.23, 0, 0, 0, 0, -2.297, 82.993, 0, 0, 0, 0, -6.795, 36.822, 0, 0, 0, 0, 1.407, -8.266, 0, 0, 0, 0, 74.986, -52.176, 0, 0, 0, 0, 171.974, -50.464, 0, 0, 0, 0, 241.909, -60.118, 0, 0, 0, 0, 255.64, -31.979, 0, 0, 0, 0, 265.543, -31.979, 0, 0, 0, 0, 286.588, 3.195)
+"points": PackedVector2Array(0, 0, 0, 0, 300.2, 76.82, 0, 0, 0, 0, 288.52, 149.15, 0, 0, 0, 0, 255.25, 210.48, 0, 0, 0, 0, 205.45, 251.45, 0, 0, 0, 0, 146.7, 265.84, 0, 0, 0, 0, 87.96, 251.45, 0, 0, 0, 0, 38.16, 210.48, 0, 0, 0, 0, 4.89, 149.15, 0, 0, 0, 0, -6.8, 76.82, 0, 0, 0, 0, 4.89, 4.48, 0, 0, 0, 0, 38.16, -56.85, 0, 0, 0, 0, 87.96, -97.82, 0, 0, 0, 0, 146.7, -112.21, 0, 0, 0, 0, 205.45, -97.82, 0, 0, 0, 0, 255.25, -56.85, 0, 0, 0, 0, 288.52, 4.48, 0, 0, 0, 0, 300.2, 76.82)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath15"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath15"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 267.118, 19.615, 0, 0, 0, 0, 254.031, 93.408, 0, 0, 0, 0, 258.66, 115.472, 0, 0, 0, 0, 280.647, 208.453, 0, 0, 0, 0, 262.222, 271.691, 0, 0, 0, 0, -0.654, 275.273, 0, 0, 0, 0, 3.811, 131.313, 0, 0, 0, 0, -2.147, 92.963, 0, 0, 0, 0, -6.353, 41.246, 0, 0, 0, 0, 1.315, -9.259, 0, 0, 0, 0, 70.101, -58.444, 0, 0, 0, 0, 160.77, -56.526, 0, 0, 0, 0, 226.15, -67.34, 0, 0, 0, 0, 238.986, -35.821, 0, 0, 0, 0, 248.244, -35.821, 0, 0, 0, 0, 267.918, 3.578)
+"points": PackedVector2Array(0, 0, 0, 0, 262.3, 99.97, 0, 0, 0, 0, 252.47, 162.51, 0, 0, 0, 0, 224.47, 215.53, 0, 0, 0, 0, 182.57, 250.95, 0, 0, 0, 0, 133.15, 263.39, 0, 0, 0, 0, 83.72, 250.95, 0, 0, 0, 0, 41.82, 215.53, 0, 0, 0, 0, 13.83, 162.51, 0, 0, 0, 0, 4, 99.97, 0, 0, 0, 0, 13.83, 37.43, 0, 0, 0, 0, 41.82, -15.59, 0, 0, 0, 0, 83.72, -51.02, 0, 0, 0, 0, 133.15, -63.46, 0, 0, 0, 0, 182.57, -51.02, 0, 0, 0, 0, 224.47, -15.59, 0, 0, 0, 0, 252.47, 37.43, 0, 0, 0, 0, 262.3, 99.97)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath16"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath16"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 209.413, 15.579, 0, 0, 0, 0, 199.153, 74.185, 0, 0, 0, 0, 202.782, 91.708, 0, 0, 0, 0, 220.02, 165.554, 0, 0, 0, 0, 205.575, 215.778, 0, 0, 0, 0, -0.512, 218.622, 0, 0, 0, 0, 2.988, 104.289, 0, 0, 0, 0, -1.684, 73.832, 0, 0, 0, 0, -4.98, 32.758, 0, 0, 0, 0, 1.031, -7.354, 0, 0, 0, 0, 54.957, -46.416, 0, 0, 0, 0, 126.04, -44.893, 0, 0, 0, 0, 177.295, -53.482, 0, 0, 0, 0, 187.359, -28.449, 0, 0, 0, 0, 194.617, -28.449, 0, 0, 0, 0, 210.04, 2.842)
+"points": PackedVector2Array(0, 0, 0, 0, 197.73, 82.57, 0, 0, 0, 0, 190.26, 121.2, 0, 0, 0, 0, 168.97, 153.95, 0, 0, 0, 0, 137.1, 175.84, 0, 0, 0, 0, 99.52, 183.52, 0, 0, 0, 0, 61.94, 175.84, 0, 0, 0, 0, 30.07, 153.95, 0, 0, 0, 0, 8.78, 121.2, 0, 0, 0, 0, 1.31, 82.57, 0, 0, 0, 0, 8.78, 43.94, 0, 0, 0, 0, 30.07, 11.19, 0, 0, 0, 0, 61.94, -10.7, 0, 0, 0, 0, 99.52, -18.38, 0, 0, 0, 0, 137.1, -10.7, 0, 0, 0, 0, 168.97, 11.19, 0, 0, 0, 0, 190.26, 43.94, 0, 0, 0, 0, 197.73, 82.57)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath17"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath17"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 197.313, 13.532, 0, 0, 0, 0, 187.646, 64.438, 0, 0, 0, 0, 191.066, 79.659, 0, 0, 0, 0, 207.308, 143.803, 0, 0, 0, 0, 193.697, 187.427, 0, 0, 0, 0, -0.483, 189.898, 0, 0, 0, 0, 2.815, 90.587, 0, 0, 0, 0, -1.586, 64.131, 0, 0, 0, 0, -4.692, 28.454, 0, 0, 0, 0, 0.972, -6.388, 0, 0, 0, 0, 51.782, -40.318, 0, 0, 0, 0, 118.757, -38.995, 0, 0, 0, 0, 167.051, -46.455, 0, 0, 0, 0, 176.533, -24.711, 0, 0, 0, 0, 183.372, -24.711, 0, 0, 0, 0, 197.904, 2.469)
+"points": PackedVector2Array(0, 0, 0, 0, 199.57, 59.72, 0, 0, 0, 0, 192.09, 107.66, 0, 0, 0, 0, 170.79, 148.3, 0, 0, 0, 0, 138.91, 175.45, 0, 0, 0, 0, 101.31, 184.99, 0, 0, 0, 0, 63.7, 175.45, 0, 0, 0, 0, 31.83, 148.3, 0, 0, 0, 0, 10.53, 107.66, 0, 0, 0, 0, 3.05, 59.72, 0, 0, 0, 0, 10.53, 11.78, 0, 0, 0, 0, 31.83, -28.86, 0, 0, 0, 0, 63.7, -56.01, 0, 0, 0, 0, 101.31, -65.55, 0, 0, 0, 0, 138.91, -56.01, 0, 0, 0, 0, 170.79, -28.86, 0, 0, 0, 0, 192.09, 11.78, 0, 0, 0, 0, 199.57, 59.72)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath18"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath18"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 142.401, 13.02, 0, 0, 0, 0, 135.424, 62.001, 0, 0, 0, 0, 137.892, 76.646, 0, 0, 0, 0, 149.613, 138.364, 0, 0, 0, 0, 139.791, 180.34, 0, 0, 0, 0, -0.348, 182.717, 0, 0, 0, 0, 2.032, 87.161, 0, 0, 0, 0, -1.145, 61.706, 0, 0, 0, 0, -3.387, 27.378, 0, 0, 0, 0, 0.701, -6.146, 0, 0, 0, 0, 37.371, -38.793, 0, 0, 0, 0, 85.707, -37.52, 0, 0, 0, 0, 120.561, -44.698, 0, 0, 0, 0, 127.404, -23.777, 0, 0, 0, 0, 132.339, -23.777, 0, 0, 0, 0, 142.827, 2.375)
+"points": PackedVector2Array(0, 0, 0, 0, 151.41, 73.01, 0, 0, 0, 0, 144.84, 113.91, 0, 0, 0, 0, 126.13, 148.59, 0, 0, 0, 0, 98.14, 171.76, 0, 0, 0, 0, 65.11, 179.89, 0, 0, 0, 0, 32.09, 171.76, 0, 0, 0, 0, 4.1, 148.59, 0, 0, 0, 0, -14.61, 113.91, 0, 0, 0, 0, -21.18, 73.01, 0, 0, 0, 0, -14.61, 32.11, 0, 0, 0, 0, 4.1, -2.57, 0, 0, 0, 0, 32.09, -25.74, 0, 0, 0, 0, 65.11, -33.88, 0, 0, 0, 0, 98.14, -25.74, 0, 0, 0, 0, 126.13, -2.57, 0, 0, 0, 0, 144.84, 32.11, 0, 0, 0, 0, 151.41, 73.01)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath19"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath19"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 249.434, 13.304, 0, 0, 0, 0, 237.213, 63.355, 0, 0, 0, 0, 241.536, 78.32, 0, 0, 0, 0, 262.068, 141.386, 0, 0, 0, 0, 244.862, 184.278, 0, 0, 0, 0, -0.61, 186.707, 0, 0, 0, 0, 3.559, 89.065, 0, 0, 0, 0, -2.005, 63.053, 0, 0, 0, 0, -5.932, 27.975, 0, 0, 0, 0, 1.228, -6.28, 0, 0, 0, 0, 65.46, -39.64, 0, 0, 0, 0, 150.127, -38.339, 0, 0, 0, 0, 211.178, -45.674, 0, 0, 0, 0, 223.165, -24.296, 0, 0, 0, 0, 231.81, -24.296, 0, 0, 0, 0, 250.181, 2.427)
+"points": PackedVector2Array(0, 0, 0, 0, 303.49, 70.52, 0, 0, 0, 0, 289.84, 110.53, 0, 0, 0, 0, 250.94, 144.46, 0, 0, 0, 0, 192.73, 167.13, 0, 0, 0, 0, 124.07, 175.09, 0, 0, 0, 0, 55.4, 167.13, 0, 0, 0, 0, -2.81, 144.46, 0, 0, 0, 0, -41.7, 110.53, 0, 0, 0, 0, -55.36, 70.52, 0, 0, 0, 0, -41.7, 30.5, 0, 0, 0, 0, -2.81, -3.43, 0, 0, 0, 0, 55.4, -26.09, 0, 0, 0, 0, 124.07, -34.05, 0, 0, 0, 0, 192.73, -26.09, 0, 0, 0, 0, 250.94, -3.43, 0, 0, 0, 0, 289.84, 30.5, 0, 0, 0, 0, 303.49, 70.52)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath12"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath12"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 150.777, 11.997, 0, 0, 0, 0, 143.39, 57.128, 0, 0, 0, 0, 146.003, 70.622, 0, 0, 0, 0, 158.414, 127.489, 0, 0, 0, 0, 148.014, 166.165, 0, 0, 0, 0, -0.369, 168.355, 0, 0, 0, 0, 2.151, 80.31, 0, 0, 0, 0, -1.212, 56.856, 0, 0, 0, 0, -3.586, 25.226, 0, 0, 0, 0, 0.742, -5.663, 0, 0, 0, 0, 39.569, -35.744, 0, 0, 0, 0, 90.748, -34.571, 0, 0, 0, 0, 127.652, -41.185, 0, 0, 0, 0, 134.898, -21.908, 0, 0, 0, 0, 140.124, -21.908, 0, 0, 0, 0, 151.229, 2.188)
+"points": PackedVector2Array(0, 0, 0, 0, 154.41, 67.58, 0, 0, 0, 0, 148.25, 108.88, 0, 0, 0, 0, 130.69, 143.89, 0, 0, 0, 0, 104.41, 167.28, 0, 0, 0, 0, 73.41, 175.5, 0, 0, 0, 0, 42.42, 167.28, 0, 0, 0, 0, 16.14, 143.89, 0, 0, 0, 0, -1.42, 108.88, 0, 0, 0, 0, -7.59, 67.58, 0, 0, 0, 0, -1.42, 26.29, 0, 0, 0, 0, 16.14, -8.72, 0, 0, 0, 0, 42.42, -32.11, 0, 0, 0, 0, 73.41, -40.33, 0, 0, 0, 0, 104.41, -32.11, 0, 0, 0, 0, 130.69, -8.72, 0, 0, 0, 0, 148.25, 26.29, 0, 0, 0, 0, 154.41, 67.58)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath9"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath9"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 197.313, 12.508, 0, 0, 0, 0, 187.646, 59.565, 0, 0, 0, 0, 191.066, 73.634, 0, 0, 0, 0, 207.308, 132.927, 0, 0, 0, 0, 193.697, 173.252, 0, 0, 0, 0, -0.483, 175.536, 0, 0, 0, 0, 2.815, 83.736, 0, 0, 0, 0, -1.586, 59.281, 0, 0, 0, 0, -4.692, 26.302, 0, 0, 0, 0, 0.972, -5.904, 0, 0, 0, 0, 51.782, -37.269, 0, 0, 0, 0, 118.757, -36.045, 0, 0, 0, 0, 167.051, -42.941, 0, 0, 0, 0, 176.533, -22.842, 0, 0, 0, 0, 183.372, -22.842, 0, 0, 0, 0, 197.904, 2.282)
+"points": PackedVector2Array(0, 0, 0, 0, 210.49, 66.3, 0, 0, 0, 0, 202.18, 108.1, 0, 0, 0, 0, 178.51, 143.54, 0, 0, 0, 0, 143.09, 167.22, 0, 0, 0, 0, 101.31, 175.54, 0, 0, 0, 0, 59.53, 167.22, 0, 0, 0, 0, 24.11, 143.54, 0, 0, 0, 0, 0.44, 108.1, 0, 0, 0, 0, -7.87, 66.3, 0, 0, 0, 0, 0.44, 24.49, 0, 0, 0, 0, 24.11, -10.95, 0, 0, 0, 0, 59.53, -34.63, 0, 0, 0, 0, 101.31, -42.94, 0, 0, 0, 0, 143.09, -34.63, 0, 0, 0, 0, 178.51, -10.95, 0, 0, 0, 0, 202.18, 24.49, 0, 0, 0, 0, 210.49, 66.3)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath10"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath10"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 258.741, 17.966, 0, 0, 0, 0, 246.064, 85.556, 0, 0, 0, 0, 250.548, 105.765, 0, 0, 0, 0, 271.847, 190.931, 0, 0, 0, 0, 253.999, 248.853, 0, 0, 0, 0, -0.633, 252.134, 0, 0, 0, 0, 3.692, 120.275, 0, 0, 0, 0, -2.08, 85.149, 0, 0, 0, 0, -6.153, 37.779, 0, 0, 0, 0, 1.274, -8.481, 0, 0, 0, 0, 67.903, -53.531, 0, 0, 0, 0, 155.729, -51.774, 0, 0, 0, 0, 219.058, -61.68, 0, 0, 0, 0, 231.492, -32.81, 0, 0, 0, 0, 240.46, -32.81, 0, 0, 0, 0, 259.516, 3.278)
+"points": PackedVector2Array(0, 0, 0, 0, 297.64, 103.23, 0, 0, 0, 0, 285.7, 155.65, 0, 0, 0, 0, 251.72, 200.09, 0, 0, 0, 0, 200.85, 229.78, 0, 0, 0, 0, 140.85, 240.21, 0, 0, 0, 0, 80.85, 229.78, 0, 0, 0, 0, 29.98, 200.09, 0, 0, 0, 0, -4.01, 155.65, 0, 0, 0, 0, -15.95, 103.23, 0, 0, 0, 0, -4.01, 50.81, 0, 0, 0, 0, 29.98, 6.37, 0, 0, 0, 0, 80.85, -23.33, 0, 0, 0, 0, 140.85, -33.75, 0, 0, 0, 0, 200.85, -23.33, 0, 0, 0, 0, 251.72, 6.37, 0, 0, 0, 0, 285.7, 50.81, 0, 0, 0, 0, 297.64, 103.23)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard2_RunningPath13"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard2_RunningPath13"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 333.199, 18.251, 0, 0, 0, 0, 316.874, 86.91, 0, 0, 0, 0, 322.648, 107.439, 0, 0, 0, 0, 350.076, 193.952, 0, 0, 0, 0, 327.092, 252.791, 0, 0, 0, 0, -0.815, 256.123, 0, 0, 0, 0, 4.754, 122.178, 0, 0, 0, 0, -2.679, 86.496, 0, 0, 0, 0, -7.924, 38.377, 0, 0, 0, 0, 1.641, -8.615, 0, 0, 0, 0, 87.443, -54.378, 0, 0, 0, 0, 200.543, -52.593, 0, 0, 0, 0, 282.096, -62.655, 0, 0, 0, 0, 298.108, -33.329, 0, 0, 0, 0, 309.657, -33.329, 0, 0, 0, 0, 334.197, 3.329)
+"points": PackedVector2Array(0, 0, 0, 0, 310.28, 88.73, 0, 0, 0, 0, 299.38, 143.63, 0, 0, 0, 0, 268.33, 190.17, 0, 0, 0, 0, 221.88, 221.26, 0, 0, 0, 0, 167.08, 232.18, 0, 0, 0, 0, 112.28, 221.26, 0, 0, 0, 0, 65.82, 190.17, 0, 0, 0, 0, 34.78, 143.63, 0, 0, 0, 0, 23.88, 88.73, 0, 0, 0, 0, 34.78, 33.84, 0, 0, 0, 0, 65.82, -12.7, 0, 0, 0, 0, 112.28, -43.8, 0, 0, 0, 0, 167.08, -54.72, 0, 0, 0, 0, 221.88, -43.8, 0, 0, 0, 0, 268.33, -12.7, 0, 0, 0, 0, 299.38, 33.84, 0, 0, 0, 0, 310.28, 88.73)
 }
-point_count = 16
+point_count = 17
 
-[sub_resource type="Curve2D" id="Curve2D_e9_Guard1_PatrolPath5"]
+[sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath5"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -1300.8335, 25.48285, 0, 0, 0, 0, -853.79517, 3.136261, 0, 0, 0, 0, -489.83008, 27.091286, 0, 0, 0, 0, 773.67847, 32.63376, 0, 0, 0, 0, 3.388, 0.032, 0, 0, 0, 0, 3.388, 0.032, 0, 0, 0, 0, 3.388, 0.033, 0, 0, 0, 0, 1203.217, 1.7954712)
+"points": PackedVector2Array(0, 0, 0, 0, -777.13, -0.05, 0, 0, 0, 0, 646.87, -0.05)
 }
-point_count = 8
+point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kx6sx"]
-size = Vector2(168.25, 122)
+size = Vector2(326.125, 79)
 
 [sub_resource type="Resource" id="Resource_ggm4i"]
 script = ExtResource("11_mbj01")
 metadata/_custom_type_script = "uid://bgmwplmj3bfls"
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_5m40t"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xnuii"]
 shader = ExtResource("14_xk8jj")
 
-[sub_resource type="QuadMesh" id="QuadMesh_6dfrd"]
+[sub_resource type="QuadMesh" id="QuadMesh_la646"]
 size = Vector2(1280, 720)
 center_offset = Vector3(640, 360, 0)
 
@@ -893,7 +893,7 @@ editor_draw_limits = true
 y_sort_enabled = true
 
 [node name="Guard1-GoingBackAndForth" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(544.9999, 494.99997)
+position = Vector2(601.00244, 452.82983)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath")
 move_speed = 300.0
@@ -906,9 +906,8 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(2006.3484, 427)
-scale = Vector2(0.111096695, -0.0023387403)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath")
+position = Vector2(2013.8524, 452.99985)
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath")
 
 [node name="Guard2-RunningInCircles" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
 position = Vector2(2426.827, 479.79013)
@@ -929,9 +928,9 @@ position = Vector2(2206.2458, 467.88214)
 curve = SubResource("Curve2D_e9_Guard2_RunningPath")
 
 [node name="Guard" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(424, 906.99994)
+position = Vector2(454.99976, 864.8943)
 sprite_frames = ExtResource("e9_long")
-patrol_path = NodePath("../Guard1-PatrolPath2")
+patrol_path = NodePath("Guard1-PatrolPath14")
 move_speed = 300.0
 
 [node name="Echo9GuardFacing" type="Node" parent="EnemyGuards/Guard"]
@@ -940,14 +939,13 @@ front_frames = ExtResource("e9_long")
 side_frames = ExtResource("e9_long_side")
 back_frames = ExtResource("e9_long_back")
 
-[node name="Guard1-PatrolPath2" type="Path2D" parent="EnemyGuards"]
+[node name="Guard1-PatrolPath14" type="Path2D" parent="EnemyGuards/Guard"]
 top_level = true
-position = Vector2(1572.0813, 906.99994)
-scale = Vector2(0.4255673, -6.711403e-14)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath2")
+position = Vector2(1267.3898, 948.8943)
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath14")
 
 [node name="Guard2-RunningInCircles2" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(252.12637, 911.5506)
+position = Vector2(254.72537, 959.4596)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath2")
 wait_time = 0.3
@@ -962,10 +960,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath2" type="Path2D" parent="EnemyGuards"]
 position = Vector2(24.415379, 896.6896)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath2")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath2")
 
 [node name="Guard2-RunningInCircles3" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(284.061, 1413.059)
+position = Vector2(304.17, 1474.12)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath3")
 wait_time = 0.3
@@ -980,10 +978,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath3" type="Path2D" parent="EnemyGuards"]
 position = Vector2(52.000004, 1397)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath3")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath3")
 
 [node name="Guard2" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(502.00006, 1242)
+position = Vector2(601.1728, 1228.4745)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath3")
 move_speed = 300.0
@@ -996,12 +994,11 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath3" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(1426.5466, 1170.0002)
-scale = Vector2(0.9376767, -0.008321164)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath3")
+position = Vector2(1444.1028, 1251.1744)
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath3")
 
 [node name="Guard2-RunningInCircles4" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2328.194, 1794.4874)
+position = Vector2(2338.884, 1824.5554)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath4")
 wait_time = 0.3
@@ -1016,10 +1013,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath4" type="Path2D" parent="EnemyGuards"]
 position = Vector2(2134.604, 1783.7754)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath4")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath4")
 
 [node name="Guard1-GoingBackAndForth2" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(457, 1519)
+position = Vector2(513.0016, 1456.0042)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath4")
 move_speed = 300.0
@@ -1033,11 +1030,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath4" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(1653.0916, 1455.9741)
-scale = Vector2(0.33283904, 0.8137511)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath4")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath4")
 
 [node name="Guard1-GoingBackAndForth3" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(812.00006, 1907.0001)
+position = Vector2(868.00037, 1827.9989)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath6")
 move_speed = 300.0
@@ -1051,11 +1047,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath6" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(1332.8403, 1819.9889)
-scale = Vector2(0.79028153, 0.41157722)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath6")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath6")
 
 [node name="Guard1-GoingBackAndForth4" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(228, 2159)
+position = Vector2(220, 2215)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath7")
 move_speed = 200.0
@@ -1069,11 +1064,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath7" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(106, 2360)
-scale = Vector2(1.3269231, 1)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath7")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath7")
 
 [node name="Guard1-GoingBackAndForth5" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(685, 2622)
+position = Vector2(610.00183, 2677.9995)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath8")
 move_speed = 200.0
@@ -1087,11 +1081,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath8" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(757.8418, 2969.5295)
-scale = Vector2(2.0739918, 1.7490892)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath8")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath8")
 
 [node name="Guard1-GoingBackAndForth6" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(1201.0271, 2635)
+position = Vector2(1129.0278, 2690.9973)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath9")
 move_speed = 200.0
@@ -1105,11 +1098,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath9" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(1152.3878, 2819.4272)
-scale = Vector2(1.4465858, 0.9944668)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath9")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath9")
 
 [node name="Guard1-GoingBackAndForth7" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(1891.6688, 2642)
+position = Vector2(1831.8933, 2698.0046)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath10")
 move_speed = 200.0
@@ -1123,11 +1115,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath10" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(1768.8333, 2949.1545)
-scale = Vector2(13.791089, 1.7824963)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath10")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath10")
 
 [node name="Guard1-GoingBackAndForth8" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2341.0002, 2612.9998)
+position = Vector2(2460.7024, 2668.9993)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath11")
 move_speed = 200.0
@@ -1141,11 +1132,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath11" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(2476.7024, 3142.5894)
-scale = Vector2(2.1567106, 1.6820174)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath11")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath11")
 
 [node name="Guard1-GoingBackAndForth10" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2917.0002, 1442.0001)
+position = Vector2(2916.003, 1497.9962)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath13")
 move_speed = 200.0
@@ -1159,11 +1149,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath13" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(3055.003, 2040.1362)
-scale = Vector2(14.473285, 1.2744766)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath13")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath13")
 
 [node name="Guard1-GoingBackAndForth9" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2633.0002, 777)
+position = Vector2(2633.0037, 856.99835)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath12")
 move_speed = 300.0
@@ -1177,11 +1166,10 @@ back_frames = ExtResource("e9_long_back")
 [node name="Guard1-PatrolPath12" type="Path2D" parent="EnemyGuards"]
 top_level = true
 position = Vector2(2547.0737, 988.38837)
-scale = Vector2(1.5808773, 1.0078524)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath12")
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath12")
 
 [node name="Guard2-RunningInCircles5" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(292.62854, 1873.6775)
+position = Vector2(302.99954, 1920.7744)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath5")
 wait_time = 0.3
@@ -1196,10 +1184,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath5" type="Path2D" parent="EnemyGuards"]
 position = Vector2(87.869545, 1861.7944)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath5")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath5")
 
 [node name="Guard2-RunningInCircles6" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(226.343, 4244.569)
+position = Vector2(260.39, 4286.92)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath6")
 wait_time = 0.3
@@ -1214,10 +1202,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath6" type="Path2D" parent="EnemyGuards"]
 position = Vector2(16, 4231)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath6")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath6")
 
 [node name="Guard2-RunningInCircles7" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(754.768, 2272.65)
+position = Vector2(800.15, 2340.55)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath7")
 wait_time = 0.3
@@ -1232,7 +1220,7 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath7" type="Path2D" parent="EnemyGuards"]
 position = Vector2(577, 2255)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath7")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath7")
 
 [node name="Guard2-RunningInCircles8" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
 position = Vector2(1328.0261, 2382.1973)
@@ -1253,7 +1241,7 @@ position = Vector2(1091.6221, 2369.7463)
 curve = SubResource("Curve2D_e9_Guard2_RunningPath8")
 
 [node name="Guard2-RunningInCircles11" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(1631.6492, 3054.857)
+position = Vector2(1639.9292, 3135.471)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath11")
 wait_time = 0.3
@@ -1268,10 +1256,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath11" type="Path2D" parent="EnemyGuards"]
 position = Vector2(1387.7992, 3037.971)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath11")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath11")
 
 [node name="Guard2-RunningInCircles14" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(1964.5271, 2337.6301)
+position = Vector2(1978.9951, 2396.9382)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath14")
 wait_time = 0.3
@@ -1286,10 +1274,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath14" type="Path2D" parent="EnemyGuards"]
 position = Vector2(1678.7952, 2320.1182)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath14")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath14")
 
 [node name="Guard2-RunningInCircles15" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2532.4705, 2309.9548)
+position = Vector2(2527.6526, 2390.3098)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath15")
 wait_time = 0.3
@@ -1304,10 +1292,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath15" type="Path2D" parent="EnemyGuards"]
 position = Vector2(2265.3525, 2290.3398)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath15")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath15")
 
 [node name="Guard2-RunningInCircles16" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2220.3933, 2779.0605)
+position = Vector2(2208.7104, 2846.0515)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath16")
 wait_time = 0.3
@@ -1322,10 +1310,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath16" type="Path2D" parent="EnemyGuards"]
 position = Vector2(2010.9803, 2763.4814)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath16")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath16")
 
 [node name="Guard2-RunningInCircles17" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2208.0056, 3311.9868)
+position = Vector2(2210.2627, 3358.1748)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath17")
 wait_time = 0.3
@@ -1340,10 +1328,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath17" type="Path2D" parent="EnemyGuards"]
 position = Vector2(2010.6926, 3298.4548)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath17")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath17")
 
 [node name="Guard2-RunningInCircles18" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2478.4014, 4223.02)
+position = Vector2(2487.4102, 4283.01)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath18")
 wait_time = 0.3
@@ -1358,10 +1346,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath18" type="Path2D" parent="EnemyGuards"]
 position = Vector2(2336.0002, 4210)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath18")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath18")
 
 [node name="Guard2-RunningInCircles19" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(3134.366, 4225.978)
+position = Vector2(3188.4219, 4283.194)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath19")
 wait_time = 0.3
@@ -1376,10 +1364,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath19" type="Path2D" parent="EnemyGuards"]
 position = Vector2(2884.932, 4212.674)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath19")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath19")
 
 [node name="Guard2-RunningInCircles12" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(1582.3628, 3785.1816)
+position = Vector2(1585.9958, 3840.7646)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath12")
 wait_time = 0.3
@@ -1394,10 +1382,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath12" type="Path2D" parent="EnemyGuards"]
 position = Vector2(1431.5858, 3773.1846)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath12")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath12")
 
 [node name="Guard2-RunningInCircles9" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(800.0055, 4233.449)
+position = Vector2(813.1825, 4287.241)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath9")
 wait_time = 0.3
@@ -1412,10 +1400,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath9" type="Path2D" parent="EnemyGuards"]
 position = Vector2(602.6925, 4220.9414)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath9")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath9")
 
 [node name="Guard2-RunningInCircles10" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(1333.8943, 4165.6455)
+position = Vector2(1372.7933, 4250.9097)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath10")
 wait_time = 0.3
@@ -1430,10 +1418,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath10" type="Path2D" parent="EnemyGuards"]
 position = Vector2(1075.1533, 4147.6797)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath10")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath10")
 
 [node name="Guard2-RunningInCircles13" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(1960.123, 4152.9063)
+position = Vector2(1937.2041, 4223.3853)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath13")
 wait_time = 0.3
@@ -1448,10 +1436,10 @@ back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath13" type="Path2D" parent="EnemyGuards"]
 position = Vector2(1626.9241, 4134.6553)
-curve = SubResource("Curve2D_e9_Guard2_RunningPath13")
+curve = SubResource("Curve2D_e9p_Guard2_RunningPath13")
 
 [node name="Guard3" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(391.00006, 685.62024)
+position = Vector2(471.99634, 669.9018)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath5")
 move_speed = 300.0
@@ -1464,9 +1452,8 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath5" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(1248.1613, 637.9401)
-scale = Vector2(0.65893227, 1.8710665)
-curve = SubResource("Curve2D_e9_Guard1_PatrolPath5")
+position = Vector2(1249.1263, 669.9518)
+curve = SubResource("Curve2D_e9p_Guard1_PatrolPath5")
 
 [node name="Checkpoints" type="Node2D" parent="."]
 y_sort_enabled = true
@@ -1478,7 +1465,7 @@ sprite_frames = ExtResource("e9_checkpoint")
 dialogue = ExtResource("8_y2ulw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Checkpoint"]
-position = Vector2(5, -17)
+position = Vector2(-73.9375, -38.5)
 shape = SubResource("RectangleShape2D_kx6sx")
 debug_color = Color(0, 0, 0, 0.42)
 
@@ -1578,16 +1565,16 @@ script = ExtResource("13_y7rd3")
 dialogue = ExtResource("14_y2ulw")
 metadata/_custom_type_script = "uid://x1mxt6bmei2o"
 
-[node name="CanvasLayer" type="CanvasLayer" parent="."]
-
-[node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer"]
-material = SubResource("ShaderMaterial_5m40t")
-position = Vector2(-255.99998, -129)
-scale = Vector2(1.4804688, 1.4680555)
-mesh = SubResource("QuadMesh_6dfrd")
-
 [node name="Echo9SoundDoor" parent="." instance=ExtResource("98_sounddoor")]
 
 [node name="Echo9Skin" parent="." instance=ExtResource("99_echo9skin")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer"]
+material = SubResource("ShaderMaterial_xnuii")
+position = Vector2(-490, -463)
+scale = Vector2(1.6257813, 2.2069445)
+mesh = SubResource("QuadMesh_la646")
 
 [connection signal="ready" from="Cinematic" to="Cinematic" method="_on_ready"]
