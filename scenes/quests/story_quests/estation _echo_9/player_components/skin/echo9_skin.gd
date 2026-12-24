@@ -9,6 +9,7 @@ const BALLOON_SETTING := "dialogue_manager/runtime/balloon_path"
 const SKIN_GROUP := &"echo9_skin"
 const I18N := preload("res://scenes/quests/story_quests/estation _echo_9/player_components/i18n/echo9_i18n.gd")
 const FACING_SCRIPT := preload("res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_guard_facing.gd")
+const THROWER_FACING_SCRIPT := preload("res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_thrower_facing.gd")
 
 static var _original_balloon_path: String = ""
 static var _original_saved: bool = false
@@ -34,6 +35,9 @@ static var _toasted: Dictionary = {}
 ## Necesita las animaciones "idle", "walk", "attack", "attack anticipation" y "defeated".
 ## Vacío = se queda el enemigo original.
 @export var thrower_frames: SpriteFrames
+## Los mismos lanzadores de lado y "sin ojos" (para que miren al jugador y parpadeen). Vacío = siempre de frente.
+@export var thrower_side_frames: SpriteFrames
+@export var thrower_back_frames: SpriteFrames
 
 ## Los mismos guardias de lado y de espalda (para que volteen al caminar). Vacío = siempre de frente.
 @export var guard_circle_side_frames: SpriteFrames
@@ -201,6 +205,7 @@ func _apply(node: Node) -> void:
 	elif node is ThrowingEnemy and thrower_frames != null:
 		if _has_animations(thrower_frames, [&"idle", &"walk", &"attack", &"attack anticipation", &"defeated"]):
 			node.sprite_frames = thrower_frames
+			_setup_thrower_facing(node)
 		else:
 			push_warning("Echo9Skin: thrower_frames necesita idle, walk, attack, attack anticipation y defeated.")
 	elif node is CollectibleItem:
@@ -520,3 +525,17 @@ func _show_toast(message: String) -> void:
 	tween.tween_interval(3.0)
 	tween.tween_property(panel, "modulate:a", 0.0, 0.6)
 	tween.tween_callback(layer.queue_free)
+
+
+## Si el lanzador no trae su nodo Echo9ThrowerFacing en la escena, se crea aquí para que siempre mire al jugador.
+func _setup_thrower_facing(enemy: ThrowingEnemy) -> void:
+	if enemy.get_node_or_null("Echo9ThrowerFacing") != null:
+		return
+	if thrower_side_frames == null and thrower_back_frames == null:
+		return
+	var facing: Node = THROWER_FACING_SCRIPT.new()
+	facing.name = "Echo9ThrowerFacing"
+	facing.set("front_frames", thrower_frames)
+	facing.set("side_frames", thrower_side_frames)
+	facing.set("back_frames", thrower_back_frames)
+	enemy.add_child(facing)
