@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://dn24k6mn2s44q"]
+[gd_scene load_steps=20 format=3 uid="uid://dn24k6mn2s44q"]
 
 [ext_resource type="Script" uid="uid://dk762upg805k3" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_skin.gd" id="1_skin"]
 [ext_resource type="SpriteFrames" uid="uid://caieyijkbsekd" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/checkpoint/echo9_checkpoint_frames.tres" id="2_checkpoint"]
@@ -17,6 +17,8 @@
 [ext_resource type="Texture2D" uid="uid://kv0b3hnoysrj" path="res://scenes/quests/story_quests/estation _echo_9/player_components/collectibles/spirit.png" id="17_hspi"]
 [ext_resource type="Texture2D" uid="uid://0ukjlsjum827" path="res://scenes/quests/story_quests/estation _echo_9/player_components/ui/echo9_sign_terminal.png" id="18_sign"]
 [ext_resource type="Texture2D" uid="uid://cwi38l2ow72ak" path="res://scenes/quests/story_quests/estation _echo_9/player_components/ui/echo9_hud_frame.png" id="19_frame"]
+[ext_resource type="SpriteFrames" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/thrower/echo9_thrower_side_frames.tres" id="20_tside"]
+[ext_resource type="SpriteFrames" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/thrower/echo9_thrower_back_frames.tres" id="21_tback"]
 
 [node name="Echo9Skin" type="Node"]
 script = ExtResource("1_skin")
@@ -36,3 +38,5 @@ hud_frame_texture = ExtResource("19_frame")
 collectible_memory_texture = ExtResource("9_wmem")
 collectible_imagination_texture = ExtResource("9_wimg")
 collectible_spirit_texture = ExtResource("9_wspi")
+thrower_side_frames = ExtResource("20_tside")
+thrower_back_frames = ExtResource("21_tback")

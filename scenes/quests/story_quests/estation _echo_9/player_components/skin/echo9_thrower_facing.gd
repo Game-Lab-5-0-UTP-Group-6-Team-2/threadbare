@@ -1,24 +1,45 @@
-# Hace que el enemigo lanzador (mil caras) mire hacia donde está el jugador:
-# de frente si el jugador está abajo, de espalda si está arriba y de lado si está a un costado.
-# Además mueve el punto de donde sale el proyectil, para que la baba salga por el lado que mira.
+# El enemigo lanzador (mil caras) se VOLTEA ENTERO hacia donde está el jugador:
+#  - si el jugador está a un lado, el monstruo completo se voltea hacia ese lado y muestra su vista de lado;
+#  - si está arriba o abajo, se pone de frente (las caras miran hacia arriba cuando el jugador está arriba).
+# Al cambiar de dirección hace un giro rápido (se angosta, cambia de vista y se abre), y el proyectil sale por donde mira.
+# La imagen "sin ojos ni cara" ya no se usa como espalda: se INTERCALA para que el monstruo PARPADEE.
 # Es un nodo hijo del lanzador: lo ves en el árbol de la escena y ajustas todo en el Inspector.
 extends Node
 
-## Cuadros cuando el jugador está ABAJO (el enemigo se ve de frente).
+## Cuadros cuando el jugador está ABAJO (de frente).
 @export var front_frames: SpriteFrames
-## Cuadros cuando el jugador está a un LADO (el arte mira a la izquierda; el juego lo voltea solo).
+## Cuadros cuando el jugador está a un LADO (el arte mira a la izquierda; este nodo voltea al monstruo entero).
 @export var side_frames: SpriteFrames
-## Cuadros cuando el jugador está ARRIBA (el enemigo se ve de espalda).
+## Cuadros cuando el jugador está ARRIBA (las caras miran hacia arriba). Vacío = se busca el archivo "..._up_frames.tres".
+@export var up_frames: SpriteFrames
+## Cuadros "sin ojos ni cara": se intercalan con los demás para el parpadeo.
 @export var back_frames: SpriteFrames
-## Dónde nace el proyectil según hacia dónde mira (posición local dentro del enemigo).
+## Si es verdadero, cuando el jugador está arriba se ve la espalda sin ojos (como antes).
+@export var use_back_view: bool = false
+## Dónde nace el proyectil según dónde está el jugador (posición local dentro del enemigo).
 @export var front_marker: Vector2 = Vector2(0, -14)
 @export var back_marker: Vector2 = Vector2(0, -56)
 @export var side_marker: Vector2 = Vector2(-35, -31)
-## Cuánto más vertical que horizontal debe estar el jugador para que el enemigo se ponga de frente o de espalda.
+## Cuánto más vertical que horizontal debe estar el jugador para que el enemigo se ponga de frente.
 @export var vertical_bias: float = 1.2
+## Voltear al monstruo entero hacia el jugador.
+@export var flip_to_player: bool = true
+## Giro rápido al cambiar de vista (segundos en total).
+@export var turn_animation_enabled: bool = true
+@export var turn_duration: float = 0.16
+## Parpadeo: cada cuántos segundos (entre mínimo y máximo) y cuánto dura.
+@export var blink_enabled: bool = true
+@export var blink_interval_min: float = 0.45
+@export var blink_interval_max: float = 1.2
+@export var blink_duration: float = 0.12
 
 var _enemy: ThrowingEnemy
 var _current: SpriteFrames
+var _base: SpriteFrames
+var _last_base: SpriteFrames
+var _blinking: bool = false
+var _blink_time: float = 0.0
+var _turn_tween: Tween
 
 
 func _ready() -> void:
@@ -34,33 +55,80 @@ func _ready() -> void:
 		side_frames = front_frames
 	if back_frames == null:
 		back_frames = front_frames
+	if up_frames == null:
+		up_frames = _find_up(front_frames)
+	if up_frames == null:
+		up_frames = front_frames
+	_base = front_frames
+	_last_base = front_frames
 	_current = front_frames
+	_blink_time = randf_range(blink_interval_min, blink_interval_max)
 
 
-func _physics_process(_delta: float) -> void:
+func _find_up(frames: SpriteFrames) -> SpriteFrames:
+	var path: String = frames.resource_path if frames != null else ""
+	if path.ends_with("_frames.tres"):
+		var candidate := path.trim_suffix("_frames.tres") + "_up_frames.tres"
+		if ResourceLoader.exists(candidate):
+			return load(candidate) as SpriteFrames
+	return null
+
+
+func _physics_process(delta: float) -> void:
 	if _enemy == null or _current == null:
 		return
 	var player := get_tree().get_first_node_in_group("player") as Node2D
-	if player == null:
+	if player != null:
+		var to_player: Vector2 = player.global_position - _enemy.global_position
+		var marker: Vector2 = side_marker
+		_base = side_frames
+		if absf(to_player.y) > absf(to_player.x) * vertical_bias:
+			if to_player.y < 0.0:
+				_base = back_frames if use_back_view else up_frames
+				marker = back_marker
+			else:
+				_base = front_frames
+				marker = front_marker
+		_enemy.projectile_marker.position = marker
+		# El arte mira a la izquierda: con el jugador a la derecha se voltea el monstruo entero.
+		if flip_to_player and absf(to_player.x) > 24.0:
+			_enemy.scale.x = 1.0 if to_player.x < 0.0 else -1.0
+	if blink_enabled:
+		_blink_time -= delta
+		if _blink_time <= 0.0:
+			_blinking = not _blinking
+			_blink_time = blink_duration if _blinking else randf_range(blink_interval_min, blink_interval_max)
+	else:
+		_blinking = false
+	var wanted: SpriteFrames = back_frames if _blinking else _base
+	if wanted == null or wanted == _current:
 		return
-	var to_player: Vector2 = player.global_position - _enemy.global_position
-	var wanted: SpriteFrames = side_frames
-	var marker: Vector2 = side_marker
-	if absf(to_player.y) > absf(to_player.x) * vertical_bias:
-		if to_player.y < 0.0:
-			wanted = back_frames
-			marker = back_marker
-		else:
-			wanted = front_frames
-			marker = front_marker
-	_enemy.projectile_marker.position = marker
-	if wanted == _current:
-		return
-	_current = wanted
+	if _base != _last_base and not _blinking and turn_animation_enabled:
+		_last_base = _base
+		_turn_to(wanted)
+	else:
+		_last_base = _base
+		_apply(wanted)
+
+
+func _turn_to(frames: SpriteFrames) -> void:
+	var sprite: AnimatedSprite2D = _enemy.animated_sprite_2d
+	if _turn_tween != null and _turn_tween.is_valid():
+		_turn_tween.kill()
+		sprite.scale.x = absf(sprite.scale.x)
+	var full: float = absf(sprite.scale.x)
+	_turn_tween = create_tween()
+	_turn_tween.tween_property(sprite, "scale:x", full * 0.12, turn_duration * 0.5)
+	_turn_tween.tween_callback(_apply.bind(frames))
+	_turn_tween.tween_property(sprite, "scale:x", full, turn_duration * 0.5)
+
+
+func _apply(frames: SpriteFrames) -> void:
+	_current = frames
 	var sprite: AnimatedSprite2D = _enemy.animated_sprite_2d
 	var animation_name: StringName = sprite.animation
 	var frame: int = sprite.frame
-	sprite.sprite_frames = wanted
-	if wanted.has_animation(animation_name):
+	sprite.sprite_frames = frames
+	if frames.has_animation(animation_name):
 		sprite.animation = animation_name
 		sprite.frame = frame
