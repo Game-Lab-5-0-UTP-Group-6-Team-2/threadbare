@@ -628,7 +628,7 @@ sources/0 = SubResource("TileSetAtlasSource_6dfrd")
 
 [sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -1412.85, -0.17, 0, 0, 0, 0, 35.15, -0.17)
+"points": PackedVector2Array(0, 0, 0, 0, -1412.85, -0.17, 0, 0, 0, 0, -57.876953, -0.16992188)
 }
 point_count = 2
 
@@ -640,7 +640,7 @@ point_count = 17
 
 [sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath14"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -812.39, -84, 0, 0, 0, 0, 883.61, -84)
+"points": PackedVector2Array(0, 0, 0, 0, -822.3895, -84.89453, 0, 0, 0, 0, 638.6102, -84.89429)
 }
 point_count = 2
 
@@ -670,7 +670,7 @@ point_count = 17
 
 [sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath4"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -1140.09, 0.03, 0, 0, 0, 0, 259.91, 0.03)
+"points": PackedVector2Array(0, 0, 0, 0, -1140.09, 0.03, 0, 0, 0, 0, 261.9436, 51.03125)
 }
 point_count = 2
 
@@ -682,19 +682,19 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath7"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 114, -145, 0, 0, 0, 0, 114, 1703)
+"points": PackedVector2Array(0, 0, 0, 0, 55, -166, 0, 0, 0, 0, 114, 1703)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath8"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -147.84, -291.53, 0, 0, 0, 0, -147.84, 1140.47)
+"points": PackedVector2Array(0, 0, 0, 0, -79.99829, -321.7871, 0, 0, 0, 0, -147.84, 1140.47)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath9"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -23.36, -128.43, 0, 0, 0, 0, -23.36, 1199.57)
+"points": PackedVector2Array(0, 0, 0, 0, 54.612183, -152.42725, 0, 0, 0, 0, -23.36, 1199.57)
 }
 point_count = 2
 
@@ -706,13 +706,13 @@ point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath11"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -16, -473.59, 0, 0, 0, 0, -16, 950.41)
+"points": PackedVector2Array(0, 0, 0, 0, -34.702393, -488.65332, 0, 0, 0, 0, -16, 950.41)
 }
 point_count = 2
 
 [sub_resource type="Curve2D" id="Curve2D_e9p_Guard1_PatrolPath13"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -139, -542.14, 0, 0, 0, 0, -139, 2041.86)
+"points": PackedVector2Array(0, 0, 0, 0, -49.00293, -510.13623, 0, 0, 0, 0, -139, 2041.86)
 }
 point_count = 2
 
@@ -819,7 +819,7 @@ _data = {
 point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kx6sx"]
-size = Vector2(326.125, 79)
+size = Vector2(326.125, 158.5)
 
 [sub_resource type="Resource" id="Resource_ggm4i"]
 script = ExtResource("11_mbj01")
@@ -893,7 +893,7 @@ editor_draw_limits = true
 y_sort_enabled = true
 
 [node name="Guard1-GoingBackAndForth" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(601.00244, 452.82983)
+position = Vector2(601.0023, 457)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath")
 move_speed = 300.0
@@ -906,7 +906,8 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(2013.8524, 452.99985)
+position = Vector2(2017.0061, 456.94638)
+scale = Vector2(1.0022322, -0.31544223)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath")
 
 [node name="Guard2-RunningInCircles" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
@@ -928,7 +929,7 @@ position = Vector2(2206.2458, 467.88214)
 curve = SubResource("Curve2D_e9_Guard2_RunningPath")
 
 [node name="Guard" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(454.99976, 864.8943)
+position = Vector2(445.00012, 914.99994)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("Guard1-PatrolPath14")
 move_speed = 300.0
@@ -941,7 +942,8 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath14" type="Path2D" parent="EnemyGuards/Guard"]
 top_level = true
-position = Vector2(1267.3898, 948.8943)
+position = Vector2(1267.3896, 925.24585)
+scale = Vector2(1, 0.12068965)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath14")
 
 [node name="Guard2-RunningInCircles2" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
@@ -998,7 +1000,7 @@ position = Vector2(1444.1028, 1251.1744)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath3")
 
 [node name="Guard2-RunningInCircles4" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2338.884, 1824.5554)
+position = Vector2(2342, 1840.3619)
 sprite_frames = ExtResource("e9_circle")
 patrol_path = NodePath("../Guard2-RunningPath4")
 wait_time = 0.3
@@ -1012,11 +1014,12 @@ side_frames = ExtResource("e9_circle_side")
 back_frames = ExtResource("e9_circle_back")
 
 [node name="Guard2-RunningPath4" type="Path2D" parent="EnemyGuards"]
-position = Vector2(2134.604, 1783.7754)
+position = Vector2(2134.5652, 1806.0824)
+scale = Vector2(1.015444, 0.84059596)
 curve = SubResource("Curve2D_e9p_Guard2_RunningPath4")
 
 [node name="Guard1-GoingBackAndForth2" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(513.0016, 1456.0042)
+position = Vector2(513.0017, 1508)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath4")
 move_speed = 300.0
@@ -1029,7 +1032,8 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath4" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(1653.0916, 1455.9741)
+position = Vector2(1647.3707, 1508.0006)
+scale = Vector2(0.99498206, -0.019609427)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath4")
 
 [node name="Guard1-GoingBackAndForth3" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
@@ -1050,7 +1054,7 @@ position = Vector2(1332.8403, 1819.9889)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath6")
 
 [node name="Guard1-GoingBackAndForth4" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(220, 2215)
+position = Vector2(161.00055, 2193)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath7")
 move_speed = 200.0
@@ -1063,11 +1067,12 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath7" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(106, 2360)
+position = Vector2(161, 2359.0889)
+scale = Vector2(1e-05, 1.000535)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath7")
 
 [node name="Guard1-GoingBackAndForth5" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(610.00183, 2677.9995)
+position = Vector2(676, 2643)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath8")
 move_speed = 200.0
@@ -1080,11 +1085,12 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath8" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(757.8418, 2969.5295)
+position = Vector2(675.7052, 2967.0002)
+scale = Vector2(-0.003685136, 1.0068775)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath8")
 
 [node name="Guard1-GoingBackAndForth6" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(1129.0278, 2690.9973)
+position = Vector2(1189.0005, 2634)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath9")
 move_speed = 200.0
@@ -1097,7 +1103,8 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath9" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(1152.3878, 2819.4272)
+position = Vector2(1189, 2790.1477)
+scale = Vector2(1e-05, 1.0244082)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath9")
 
 [node name="Guard1-GoingBackAndForth7" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
@@ -1118,7 +1125,7 @@ position = Vector2(1768.8333, 2949.1545)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath10")
 
 [node name="Guard1-GoingBackAndForth8" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2460.7024, 2668.9993)
+position = Vector2(2410, 2660)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath11")
 move_speed = 200.0
@@ -1131,11 +1138,12 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath11" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(2476.7024, 3142.5894)
+position = Vector2(2408.1445, 3146.5942)
+scale = Vector2(-0.053469095, 0.9957862)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath11")
 
 [node name="Guard1-GoingBackAndForth10" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
-position = Vector2(2916.003, 1497.9962)
+position = Vector2(2981.7334, 1530)
 sprite_frames = ExtResource("e9_long")
 patrol_path = NodePath("../Guard1-PatrolPath13")
 move_speed = 200.0
@@ -1148,7 +1156,8 @@ back_frames = ExtResource("e9_long_back")
 
 [node name="Guard1-PatrolPath13" type="Path2D" parent="EnemyGuards"]
 top_level = true
-position = Vector2(3055.003, 2040.1362)
+position = Vector2(2981.5881, 2040.1362)
+scale = Vector2(-0.002963156, 1)
 curve = SubResource("Curve2D_e9p_Guard1_PatrolPath13")
 
 [node name="Guard1-GoingBackAndForth9" parent="EnemyGuards" node_paths=PackedStringArray("patrol_path") instance=ExtResource("5_sso81")]
@@ -1460,12 +1469,12 @@ y_sort_enabled = true
 position = Vector2(551, 1081)
 
 [node name="Checkpoint" parent="Checkpoints" instance=ExtResource("7_nk73w")]
-position = Vector2(1867, -311)
+position = Vector2(1808, -288)
 sprite_frames = ExtResource("e9_checkpoint")
 dialogue = ExtResource("8_y2ulw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Checkpoint"]
-position = Vector2(-73.9375, -38.5)
+position = Vector2(-30, -33.75)
 shape = SubResource("RectangleShape2D_kx6sx")
 debug_color = Color(0, 0, 0, 0.42)
 
@@ -1480,12 +1489,12 @@ shape = SubResource("RectangleShape2D_kx6sx")
 debug_color = Color(0, 0, 0, 0.42)
 
 [node name="Checkpoint3" parent="Checkpoints" instance=ExtResource("7_nk73w")]
-position = Vector2(1656, 605)
+position = Vector2(1643, 623)
 sprite_frames = ExtResource("e9_checkpoint")
 dialogue = ExtResource("8_y2ulw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Checkpoint3"]
-position = Vector2(5, -17)
+position = Vector2(43, -30)
 shape = SubResource("RectangleShape2D_kx6sx")
 debug_color = Color(0, 0, 0, 0.42)
 
@@ -1510,12 +1519,12 @@ shape = SubResource("RectangleShape2D_kx6sx")
 debug_color = Color(0, 0, 0, 0.42)
 
 [node name="Checkpoint6" parent="Checkpoints" instance=ExtResource("7_nk73w")]
-position = Vector2(390, 1186)
+position = Vector2(437, 1181)
 sprite_frames = ExtResource("e9_checkpoint")
 dialogue = ExtResource("8_y2ulw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Checkpoint6"]
-position = Vector2(5, -17)
+position = Vector2(5, 1)
 shape = SubResource("RectangleShape2D_kx6sx")
 debug_color = Color(0, 0, 0, 0.42)
 
@@ -1540,12 +1549,12 @@ shape = SubResource("RectangleShape2D_kx6sx")
 debug_color = Color(0, 0, 0, 0.42)
 
 [node name="Checkpoint9" parent="Checkpoints" instance=ExtResource("7_nk73w")]
-position = Vector2(2200, 3278)
+position = Vector2(2115, 3239)
 sprite_frames = ExtResource("e9_checkpoint")
 dialogue = ExtResource("8_y2ulw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Checkpoints/Checkpoint9"]
-position = Vector2(5, -17)
+position = Vector2(37, -15)
 shape = SubResource("RectangleShape2D_kx6sx")
 debug_color = Color(0, 0, 0, 0.42)
 
@@ -1573,7 +1582,7 @@ metadata/_custom_type_script = "uid://x1mxt6bmei2o"
 
 [node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer"]
 material = SubResource("ShaderMaterial_xnuii")
-position = Vector2(-490, -463)
+position = Vector2(-503, -375.00003)
 scale = Vector2(1.6257813, 2.2069445)
 mesh = SubResource("QuadMesh_la646")
 
