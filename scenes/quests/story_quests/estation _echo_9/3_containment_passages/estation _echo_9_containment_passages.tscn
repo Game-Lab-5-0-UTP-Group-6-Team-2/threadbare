@@ -20,7 +20,7 @@
 [ext_resource type="SpriteFrames" uid="uid://caieyijkbsekd" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/checkpoint/echo9_checkpoint_frames.tres" id="e9_checkpoint"]
 [ext_resource type="SpriteFrames" uid="uid://ca58yoes54l58" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_circle/echo9_guard_circle_frames.tres" id="e9_circle"]
 [ext_resource type="SpriteFrames" uid="uid://dmx3ybsnd4hhk" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_circle/echo9_guard_circle_back_frames.tres" id="e9_circle_back"]
-[ext_resource type="SpriteFrames" uid="uid://ca1whb5743efa" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_circle/echo9_guard_circle_side_frames.tres" id="e9_circle_side"]
+[ext_resource type="SpriteFrames" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_circle/echo9_guard_circle_side_frames.tres" id="e9_circle_side"]
 [ext_resource type="Script" uid="uid://gff0yt6geeve" path="res://scenes/quests/story_quests/estation _echo_9/player_components/skin/echo9_guard_facing.gd" id="e9_facing"]
 [ext_resource type="SpriteFrames" uid="uid://x7gdowt8ty3a" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_long/echo9_guard_long_frames.tres" id="e9_long"]
 [ext_resource type="SpriteFrames" uid="uid://d1unfdxhxurxp" path="res://scenes/quests/story_quests/estation _echo_9/player_components/characters/guard_long/echo9_guard_long_back_frames.tres" id="e9_long_back"]

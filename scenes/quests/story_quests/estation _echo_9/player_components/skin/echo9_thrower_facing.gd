@@ -1,6 +1,6 @@
 # El enemigo lanzador (mil caras) se VOLTEA ENTERO hacia donde está el jugador:
 #  - si el jugador está a un lado, el monstruo completo se voltea hacia ese lado y muestra su vista de lado;
-#  - si está arriba o abajo, se pone de frente (las caras miran hacia arriba cuando el jugador está arriba).
+#  - si está arriba o abajo, se pone de frente (con todas sus caras).
 # Al cambiar de dirección hace un giro rápido (se angosta, cambia de vista y se abre), y el proyectil sale por donde mira.
 # La imagen "sin ojos ni cara" ya no se usa como espalda: se INTERCALA para que el monstruo PARPADEE.
 # Es un nodo hijo del lanzador: lo ves en el árbol de la escena y ajustas todo en el Inspector.
@@ -10,18 +10,20 @@ extends Node
 @export var front_frames: SpriteFrames
 ## Cuadros cuando el jugador está a un LADO (el arte mira a la izquierda; este nodo voltea al monstruo entero).
 @export var side_frames: SpriteFrames
-## Cuadros cuando el jugador está ARRIBA (las caras miran hacia arriba). Vacío = se busca el archivo "..._up_frames.tres".
+## Solo si activas "Use Up View": cuadros cuando el jugador está ARRIBA (se busca el archivo "..._up_frames.tres").
 @export var up_frames: SpriteFrames
+@export var use_up_view: bool = false
 ## Cuadros "sin ojos ni cara": se intercalan con los demás para el parpadeo.
 @export var back_frames: SpriteFrames
 ## Si es verdadero, cuando el jugador está arriba se ve la espalda sin ojos (como antes).
 @export var use_back_view: bool = false
 ## Dónde nace el proyectil según dónde está el jugador (posición local dentro del enemigo).
-@export var front_marker: Vector2 = Vector2(0, -14)
-@export var back_marker: Vector2 = Vector2(0, -56)
+@export var front_marker: Vector2 = Vector2(0, -40)
+@export var back_marker: Vector2 = Vector2(0, -68)
 @export var side_marker: Vector2 = Vector2(-35, -31)
-## Cuánto más vertical que horizontal debe estar el jugador para que el enemigo se ponga de frente.
-@export var vertical_bias: float = 1.2
+## Solo se pone de frente cuando dispara casi recto hacia arriba o abajo: el jugador debe estar así de veces más
+## lejos en vertical que en horizontal (3 = unos 18 grados). Menor número = de frente más seguido.
+@export var vertical_bias: float = 3.0
 ## Voltear al monstruo entero hacia el jugador.
 @export var flip_to_player: bool = true
 ## Giro rápido al cambiar de vista (segundos en total).
@@ -55,7 +57,7 @@ func _ready() -> void:
 		side_frames = front_frames
 	if back_frames == null:
 		back_frames = front_frames
-	if up_frames == null:
+	if use_up_view and up_frames == null:
 		up_frames = _find_up(front_frames)
 	if up_frames == null:
 		up_frames = front_frames
@@ -79,20 +81,21 @@ func _physics_process(delta: float) -> void:
 		return
 	var player := get_tree().get_first_node_in_group("player") as Node2D
 	if player != null:
-		var to_player: Vector2 = player.global_position - _enemy.global_position
+		# La misma dirección que usa el juego al disparar (hacia el jugador, esté cerca o lejos).
+		var aim: Vector2 = player.global_position - _enemy.global_position
 		var marker: Vector2 = side_marker
 		_base = side_frames
-		if absf(to_player.y) > absf(to_player.x) * vertical_bias:
-			if to_player.y < 0.0:
-				_base = back_frames if use_back_view else up_frames
+		if absf(aim.y) > absf(aim.x) * vertical_bias:
+			if aim.y < 0.0:
+				_base = back_frames if use_back_view else (up_frames if use_up_view else front_frames)
 				marker = back_marker
 			else:
 				_base = front_frames
 				marker = front_marker
 		_enemy.projectile_marker.position = marker
-		# El arte mira a la izquierda: con el jugador a la derecha se voltea el monstruo entero.
-		if flip_to_player and absf(to_player.x) > 24.0:
-			_enemy.scale.x = 1.0 if to_player.x < 0.0 else -1.0
+		# El arte mira a la izquierda: si va a disparar hacia la derecha se voltea el monstruo entero.
+		if flip_to_player and absf(aim.x) > 8.0:
+			_enemy.scale.x = 1.0 if aim.x < 0.0 else -1.0
 	if blink_enabled:
 		_blink_time -= delta
 		if _blink_time <= 0.0:
