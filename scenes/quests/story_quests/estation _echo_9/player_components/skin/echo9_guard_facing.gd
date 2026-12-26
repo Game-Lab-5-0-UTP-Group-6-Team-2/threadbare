@@ -1,6 +1,5 @@
-# Orientación del guardia: se VOLTEA ENTERO hacia donde camina. De frente al bajar, con las caras hacia arriba al subir
-# y de lado al ir a los costados (el juego lo voltea solo a la izquierda). Al cambiar de dirección hace un giro rápido
-# (se angosta, cambia de vista y se abre). La imagen "sin ojos ni cara" ya no es una espalda: se INTERCALA para parpadear.
+# Orientación del guardia: de frente al bajar o subir y de lado al ir a los costados (el juego lo voltea solo a la izquierda).
+# La imagen "sin ojos ni cara" ya no es una espalda: se INTERCALA con la normal para que el guardia PARPADEE.
 # Es un nodo hijo del guardia: lo ves en el árbol de la escena y cambias todo en el Inspector.
 extends Node
 
@@ -8,14 +7,15 @@ extends Node
 @export var front_frames: SpriteFrames
 ## Cuadros cuando camina hacia los LADOS (el arte mira a la derecha; el juego lo voltea solo a la izquierda).
 @export var side_frames: SpriteFrames
-## Cuadros cuando camina hacia ARRIBA (las caras miran hacia arriba). Vacío = se busca el archivo "..._up_frames.tres".
+## Solo si activas "Use Up View": cuadros cuando camina hacia ARRIBA (se busca el archivo "..._up_frames.tres").
 @export var up_frames: SpriteFrames
+@export var use_up_view: bool = false
 ## Cuadros "sin ojos ni cara". Se intercalan con los demás para el parpadeo.
 @export var back_frames: SpriteFrames
 ## Si es verdadero, al subir se ve la espalda sin ojos (como antes).
 @export var use_back_view: bool = false
 ## Giro rápido al cambiar de vista (segundos en total).
-@export var turn_animation_enabled: bool = true
+@export var turn_animation_enabled: bool = false
 @export var turn_duration: float = 0.16
 ## Parpadeo: cada cuántos segundos (entre mínimo y máximo) y cuánto dura.
 @export var blink_enabled: bool = true
@@ -46,7 +46,7 @@ func _ready() -> void:
 		side_frames = front_frames
 	if back_frames == null:
 		back_frames = front_frames
-	if up_frames == null:
+	if use_up_view and up_frames == null:
 		up_frames = _find_up(front_frames)
 	if up_frames == null:
 		up_frames = front_frames
@@ -81,7 +81,7 @@ func _physics_process(delta: float) -> void:
 		var wanted_base: SpriteFrames = side_frames
 		if absf(motion.y) > absf(motion.x) * 1.1:
 			if motion.y < 0.0:
-				wanted_base = back_frames if use_back_view else up_frames
+				wanted_base = back_frames if use_back_view else (up_frames if use_up_view else front_frames)
 			else:
 				wanted_base = front_frames
 		_base = wanted_base
